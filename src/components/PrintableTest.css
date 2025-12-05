@@ -1,0 +1,169 @@
+.printable-test {
+  background: white;
+  padding: 2rem;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.print-cover {
+  text-align: center;
+  padding: 3rem 2rem;
+  border-bottom: 3px solid #333;
+  margin-bottom: 2rem;
+  page-break-after: always;
+}
+
+.print-cover h1 {
+  font-size: 2.5rem;
+  color: #111827;
+  margin-bottom: 1.5rem;
+  font-weight: bold;
+  letter-spacing: -0.025em;
+}
+
+.test-metadata {
+  font-size: 1.1rem;
+  color: #4b5563;
+  line-height: 1.8;
+}
+
+.test-metadata p {
+  margin: 0.5rem 0;
+}
+
+.printable-module {
+  margin-bottom: 3rem;
+  page-break-before: always;
+}
+
+.module-header {
+  background: #f9fafb;
+  padding: 1rem 1.5rem;
+  border-left: 5px solid #2563eb;
+  margin-bottom: 2rem;
+  border: 1px solid #e5e7eb;
+  border-left-width: 5px;
+}
+
+.module-header h2 {
+  font-size: 1.8rem;
+  color: #111827;
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+}
+
+.module-info-print {
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+.problems-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.problem-wrapper {
+  page-break-inside: avoid;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.problem-wrapper:last-child {
+  border-bottom: none;
+}
+
+.print-footer {
+  text-align: center;
+  padding: 2rem;
+  margin-top: 3rem;
+  border-top: 2px solid #374151;
+  font-size: 1.1rem;
+  color: #6b7280;
+  page-break-before: always;
+}
+
+/* Print-specific styles */
+@media print {
+  .printable-test {
+    padding: 0;
+  }
+
+  .print-cover {
+    page-break-after: always;
+  }
+
+  .printable-module {
+    page-break-before: always;
+  }
+
+  .problem-wrapper {
+    page-break-inside: avoid;
+  }
+
+  /* Hide navigation and interactive elements during print */
+  button {
+    display: none !important;
+  }
+
+  input {
+    border: 1px solid #000 !important;
+  }
+}
+
+/* Adjust problem styles for printing */
+.printable-test .math-problem,
+.printable-test .english-problem {
+  box-shadow: none;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.printable-test .problem-header {
+  background: #f9fafb;
+  padding: 1rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.printable-test .problem-number {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #111827;
+}
+
+.printable-test .badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  margin: 0.25rem;
+}
+
+.printable-test .problem-content {
+  padding: 1.5rem;
+  line-height: 1.6;
+}
+
+.printable-test .problem-text {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.printable-test .answer-options {
+  margin-top: 1rem;
+}
+
+.printable-test .option {
+  margin: 0.5rem 0;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+}
+
+.printable-test .passage-container {
+  background: #f9fafb;
+  border-left: 3px solid #2563eb;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #e5e7eb;
+  border-left-width: 3px;
+}
+

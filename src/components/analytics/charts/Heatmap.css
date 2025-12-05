@@ -1,0 +1,238 @@
+.heatmap-container {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.heatmap-wrapper {
+  flex: 1;
+  overflow-x: auto;
+  background: white;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.heatmap-wrapper.wide {
+  min-width: 0;
+}
+
+.heatmap-table {
+  border-collapse: separate;
+  border-spacing: 1px;
+  width: 100%;
+  font-size: 0.85rem;
+}
+
+.header-cell {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 10px 8px;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 4px 4px 0 0;
+  min-width: 70px;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.module-header {
+  min-width: 100px;
+}
+
+.domain-header {
+  min-width: 90px;
+  max-width: 120px;
+  padding: 8px 6px;
+  vertical-align: bottom;
+}
+
+.rotated-header {
+  font-size: 0.75rem;
+  text-align: center;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  line-height: 1.3;
+  display: block;
+}
+
+.row-header {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  font-weight: 700;
+  padding: 6px 8px;
+  text-align: center;
+  color: #2c3e50;
+  border-radius: 4px 0 0 4px;
+  min-width: 50px;
+  font-size: 0.8rem;
+  border: 1px solid #dee2e6;
+}
+
+.heatmap-cell {
+  padding: 8px 6px;
+  text-align: center;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border-radius: 2px;
+  min-width: 70px;
+  font-size: 0.85rem;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  position: relative;
+}
+
+.heatmap-legend {
+  min-width: 220px;
+  max-width: 220px;
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+  position: sticky;
+  top: 20px;
+  border: 1px solid #e0e0e0;
+}
+
+.heatmap-legend h4 {
+  margin: 0 0 10px 0;
+  color: #2c3e50;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.legend-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 0.8rem;
+}
+
+.legend-item.overall {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-weight: 700;
+  border: 2px solid #667eea;
+}
+
+.legend-item.overall .legend-value {
+  font-size: 1.15rem;
+  color: #667eea;
+  font-weight: 700;
+}
+
+.legend-label {
+  color: #555;
+  font-size: 0.75rem;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legend-value {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 0.85rem;
+}
+
+.legend-divider {
+  height: 1px;
+  background: #e0e0e0;
+  margin: 8px 0;
+}
+
+.legend-scroll {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 5px;
+  margin-bottom: 8px;
+}
+
+.legend-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.legend-scroll::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.legend-scroll::-webkit-scrollbar-thumb {
+  background: #667eea;
+  border-radius: 3px;
+}
+
+.color-scale {
+  margin-top: 8px;
+}
+
+.scale-bar {
+  height: 20px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+.scale-gradient {
+  height: 100%;
+  background: linear-gradient(to right, #2ecc71, #f39c12, #e74c3c);
+}
+
+.scale-gradient-count {
+  height: 100%;
+  background: linear-gradient(to right, #f0f0f0, #ffeda0, #ff9800, #e74c3c, #8b0000);
+}
+
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  color: #666;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+  .heatmap-container {
+    flex-direction: column;
+  }
+  
+  .heatmap-legend {
+    width: 100%;
+    position: static;
+  }
+  
+  .heatmap-wrapper {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .heatmap-table {
+    font-size: 0.75rem;
+  }
+  
+  .header-cell,
+  .row-header {
+    padding: 8px 4px;
+    font-size: 0.8rem;
+  }
+  
+  .heatmap-cell {
+    padding: 8px 4px;
+    min-width: 50px;
+  }
+  
+  .rotated-header {
+    font-size: 0.7rem;
+  }
+}
+
