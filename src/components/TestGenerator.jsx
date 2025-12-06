@@ -37,7 +37,7 @@ function TestGenerator() {
     <div className="test-generator">
       <header className="generator-header">
         <h1>SAT Adaptive Test Generator</h1>
-        <p className="subtitle">Automatically assembled using MILP optimization</p>
+        <p className="subtitle">Automatically assemble SAT Practice Tests</p>
       </header>
 
       {!testData ? (
