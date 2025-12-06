@@ -207,7 +207,9 @@
   
   .heatmap-legend {
     width: 100%;
+    max-width: 100%;
     position: static;
+    margin-top: 12px;
   }
   
   .heatmap-wrapper {
@@ -216,23 +218,163 @@
 }
 
 @media (max-width: 768px) {
+  .heatmap-container {
+    gap: 12px;
+  }
+
+  .heatmap-wrapper {
+    padding: 8px;
+    border-radius: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .heatmap-table {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
   }
   
-  .header-cell,
-  .row-header {
+  .header-cell {
     padding: 8px 4px;
-    font-size: 0.8rem;
+    font-size: 0.7rem;
+    min-width: 55px;
+  }
+
+  .module-header {
+    min-width: 80px;
+  }
+
+  .domain-header {
+    min-width: 70px;
+    max-width: 100px;
+    padding: 6px 4px;
+  }
+  
+  .row-header {
+    padding: 6px 4px;
+    font-size: 0.7rem;
+    min-width: 40px;
   }
   
   .heatmap-cell {
-    padding: 8px 4px;
-    min-width: 50px;
+    padding: 6px 4px;
+    min-width: 45px;
+    font-size: 0.75rem;
+  }
+
+  .heatmap-cell:hover {
+    transform: scale(1.05);
   }
   
   .rotated-header {
+    font-size: 0.65rem;
+    line-height: 1.2;
+  }
+
+  .heatmap-legend {
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .heatmap-legend h4 {
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+  }
+
+  .legend-item {
+    padding: 4px 0;
+    font-size: 0.75rem;
+  }
+
+  .legend-item.overall {
+    padding: 8px 10px;
+    margin-bottom: 6px;
+  }
+
+  .legend-item.overall .legend-value {
+    font-size: 1rem;
+  }
+
+  .legend-label {
     font-size: 0.7rem;
+    max-width: 120px;
+  }
+
+  .legend-value {
+    font-size: 0.8rem;
+  }
+
+  .legend-scroll {
+    max-height: 200px;
+  }
+
+  .scale-labels {
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heatmap-wrapper {
+    padding: 6px;
+  }
+
+  .heatmap-table {
+    font-size: 0.65rem;
+  }
+
+  .header-cell {
+    padding: 6px 3px;
+    font-size: 0.6rem;
+    min-width: 45px;
+  }
+
+  .module-header {
+    min-width: 65px;
+  }
+
+  .domain-header {
+    min-width: 55px;
+    max-width: 80px;
+    padding: 5px 3px;
+  }
+
+  .row-header {
+    padding: 5px 3px;
+    font-size: 0.6rem;
+    min-width: 35px;
+  }
+
+  .heatmap-cell {
+    padding: 5px 3px;
+    min-width: 38px;
+    font-size: 0.65rem;
+  }
+
+  .rotated-header {
+    font-size: 0.55rem;
+  }
+
+  .heatmap-legend {
+    padding: 10px;
+  }
+
+  .heatmap-legend h4 {
+    font-size: 0.8rem;
+  }
+
+  .legend-item {
+    font-size: 0.7rem;
+  }
+
+  .legend-label {
+    font-size: 0.65rem;
+    max-width: 100px;
+  }
+
+  .legend-value {
+    font-size: 0.75rem;
+  }
+
+  .legend-scroll {
+    max-height: 150px;
   }
 }
 

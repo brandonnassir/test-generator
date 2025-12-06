@@ -266,8 +266,17 @@
     padding: 1rem;
   }
 
+  .generator-header {
+    margin-bottom: 2rem;
+  }
+
   .generator-header h1 {
-    font-size: 2rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
   }
 
   .test-type-buttons,
@@ -276,7 +285,80 @@
   }
 
   .control-section {
-    padding: 1.5rem;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .control-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .type-button,
+  .difficulty-button {
+    padding: 1.25rem;
+    min-height: 60px;
+  }
+
+  .generate-button {
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    min-height: 52px;
+  }
+
+  .info-section {
+    padding: 1.25rem;
+  }
+
+  .info-section h3 {
+    font-size: 1rem;
+  }
+
+  .info-section li {
+    font-size: 0.9rem;
+    padding: 0.4rem 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .test-generator {
+    padding: 0.75rem;
+  }
+
+  .generator-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+  }
+
+  .control-section {
+    padding: 1rem;
+  }
+
+  .control-section h2 {
+    font-size: 1.1rem;
+  }
+
+  .type-button,
+  .difficulty-button {
+    padding: 1rem;
+    font-size: 0.95rem;
+  }
+
+  .difficulty-button .subtext {
+    font-size: 0.8rem;
+  }
+
+  .generate-button {
+    padding: 0.875rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  .error-message {
+    font-size: 0.9rem;
+    padding: 0.875rem;
   }
 }
 

@@ -228,24 +228,160 @@
 }
 
 @media (max-width: 768px) {
-  .analytics-dashboard {
-    padding: 15px;
-  }
-  
-  .dashboard-header {
-    padding: 20px 15px;
-  }
-  
-  .dashboard-header h1 {
-    font-size: 1.8rem;
+  .visualization-grid {
+    gap: 12px;
   }
   
   .viz-section {
-    padding: 15px;
+    padding: 12px 14px;
+    border-radius: 10px;
+  }
+
+  .viz-section h2 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+  }
+
+  .viz-section.primary-section {
+    padding: 14px 16px;
+    border-width: 2px;
+  }
+
+  .viz-section.primary-section h2 {
+    font-size: 1.15rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.8rem;
+    margin: -6px 0 10px 0;
+  }
+
+  .chart-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
   }
   
   .chart-container {
-    padding: 15px;
+    padding: 10px 12px;
+    border-radius: 8px;
+  }
+
+  .chart-container h3 {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+
+  .chart-subtitle {
+    font-size: 0.75rem;
+    margin: -4px 0 8px 0;
+  }
+
+  .chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .chart-controls {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .chart-controls label {
+    font-size: 0.75rem;
+  }
+
+  .chart-controls select {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    min-height: 40px;
+    flex: 1;
+  }
+
+  .chart-stats {
+    margin-top: 12px;
+    padding-top: 12px;
+    gap: 10px;
+  }
+
+  .chart-stats p {
+    font-size: 0.85rem;
+  }
+
+  .no-data-message {
+    padding: 40px 15px;
+  }
+
+  .no-data-message h2 {
+    font-size: 1.1rem;
+  }
+
+  .no-data {
+    padding: 30px 15px;
+  }
+
+  .no-data p {
+    font-size: 0.9rem;
+  }
+
+  .custom-tooltip {
+    padding: 10px 12px;
+    max-width: 280px;
+  }
+
+  .custom-tooltip .label {
+    font-size: 0.85rem;
+  }
+
+  .custom-tooltip p {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .visualization-grid {
+    gap: 10px;
+  }
+
+  .viz-section {
+    padding: 10px 12px;
+  }
+
+  .viz-section h2 {
+    font-size: 0.95rem;
+  }
+
+  .viz-section.primary-section h2 {
+    font-size: 1.05rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.75rem;
+  }
+
+  .chart-container {
+    padding: 10px;
+  }
+
+  .chart-container h3 {
+    font-size: 0.85rem;
+  }
+
+  .chart-controls select {
+    min-height: 38px;
+    font-size: 0.75rem;
+  }
+
+  .chart-stats {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .chart-stats p {
+    font-size: 0.8rem;
   }
 }
 

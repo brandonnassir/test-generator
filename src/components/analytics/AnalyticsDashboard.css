@@ -105,26 +105,89 @@
 
 /* Responsive design */
 @media (max-width: 768px) {
+  .analytics-dashboard {
+    padding: 12px;
+  }
+
+  .dashboard-header {
+    padding: 16px 12px;
+    margin-bottom: 12px;
+  }
+
   .dashboard-header h1 {
-    font-size: 1.8rem;
+    font-size: 1.5rem;
+    line-height: 1.2;
   }
   
   .dashboard-header .subtitle {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
   
   .data-summary {
     grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 12px auto 15px;
+    max-width: 100%;
+  }
+  
+  .summary-card {
+    padding: 14px 16px;
+  }
+
+  .summary-card h3 {
+    font-size: 0.7rem;
+    margin-bottom: 8px;
   }
   
   .summary-card .summary-value {
-    font-size: 2rem;
+    font-size: 1.75rem;
+  }
+
+  .loading-container,
+  .error-container {
+    min-height: 50vh;
+    padding: 20px;
+  }
+
+  .spinner {
+    width: 40px;
+    height: 40px;
   }
 }
 
 @media (max-width: 480px) {
+  .analytics-dashboard {
+    padding: 10px;
+  }
+
+  .dashboard-header {
+    padding: 14px 10px;
+    border-radius: 10px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 1.35rem;
+  }
+
+  .dashboard-header .subtitle {
+    font-size: 0.8rem;
+  }
+
   .data-summary {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .summary-card {
+    padding: 12px;
+  }
+
+  .summary-card h3 {
+    font-size: 0.65rem;
+  }
+
+  .summary-card .summary-value {
+    font-size: 1.5rem;
   }
 }
 

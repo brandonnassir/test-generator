@@ -223,18 +223,156 @@
 
 /* Responsive design */
 @media (max-width: 768px) {
+  .filter-panel {
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+
   .filter-header {
     flex-direction: column;
-    gap: 15px;
+    gap: 12px;
     align-items: stretch;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+
+  .filter-header h2 {
+    font-size: 1.1rem;
+    text-align: center;
+  }
+
+  .reset-button {
+    width: 100%;
+    padding: 10px 16px;
+    min-height: 44px;
+    font-size: 0.9rem;
   }
   
   .filter-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .subject-toggle {
+    grid-column: 1 / -1;
   }
   
   .toggle-buttons {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .toggle-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    min-height: 44px;
+  }
+
+  .filter-group label {
+    font-size: 0.7rem;
+    margin-bottom: 5px;
+  }
+
+  .checkbox-group {
+    max-height: 100px;
+    padding: 5px;
+  }
+
+  .checkbox-group.scrollable {
+    max-height: 120px;
+  }
+
+  .checkbox-label {
+    padding: 6px;
+    min-height: 36px;
+  }
+
+  .checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+  }
+
+  .checkbox-label span {
+    font-size: 0.8rem;
+  }
+
+  .filter-group select {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    min-height: 44px;
+  }
+
+  .active-filters {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .active-filters h3 {
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+  }
+
+  .filter-tags {
+    gap: 6px;
+  }
+
+  .filter-tag {
+    padding: 6px 10px;
+    font-size: 0.7rem;
+  }
+
+  .remove-filter {
+    width: 20px;
+    height: 20px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-panel {
+    padding: 12px;
+  }
+
+  .filter-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .toggle-buttons {
     flex-direction: column;
+    gap: 6px;
+  }
+
+  .toggle-btn {
+    width: 100%;
+    padding: 10px 14px;
+  }
+
+  .checkbox-group {
+    max-height: 90px;
+  }
+
+  .checkbox-group.scrollable {
+    max-height: 110px;
+  }
+
+  .checkbox-label {
+    padding: 5px;
+    min-height: 34px;
+  }
+
+  .checkbox-label span {
+    font-size: 0.75rem;
+  }
+
+  .filter-tag {
+    padding: 5px 8px;
+    font-size: 0.65rem;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
