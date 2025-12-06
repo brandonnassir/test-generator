@@ -44,15 +44,20 @@ function MathProblem({ problem, number }) {
     let inlineMatch;
 
     while ((inlineMatch = inlineRegex.exec(text)) !== null) {
+      // Capture values in block-scoped variables to avoid closure issues
+      const matchIndex = inlineMatch.index;
+      const matchLength = inlineMatch[0].length;
+      const matchContent = inlineMatch[1];
+      
       // Check if this match is inside a display math block
       const insideDisplay = displayMatches.some(
-        dm => inlineMatch.index >= dm.start && inlineMatch.index < dm.end
+        dm => matchIndex >= dm.start && matchIndex < dm.end
       );
       if (!insideDisplay) {
         inlineMatches.push({
-          start: inlineMatch.index,
-          end: inlineMatch.index + inlineMatch[0].length,
-          content: inlineMatch[1],
+          start: matchIndex,
+          end: matchIndex + matchLength,
+          content: matchContent,
           type: 'inline'
         });
       }
