@@ -2,7 +2,6 @@ import React, { useState, useRef } from 'react';
 import MathProblem from './MathProblem';
 import EnglishProblem from './EnglishProblem';
 import PrintableTest from './PrintableTest';
-import html2pdf from 'html2pdf.js';
 import './TestViewer.css';
 
 function TestViewer({ testData, testType, selectedModule, onReset }) {

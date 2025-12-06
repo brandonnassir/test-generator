@@ -26,15 +26,14 @@ function MathProblem({ problem, number }) {
 
     // First handle display math \[...\]
     const displayRegex = /\\\[(.*?)\\\]/gs;
-    let tempText = text;
     const displayMatches = [];
-    let match;
+    let displayMatch;
 
-    while ((match = displayRegex.exec(text)) !== null) {
+    while ((displayMatch = displayRegex.exec(text)) !== null) {
       displayMatches.push({
-        start: match.index,
-        end: match.index + match[0].length,
-        content: match[1],
+        start: displayMatch.index,
+        end: displayMatch.index + displayMatch[0].length,
+        content: displayMatch[1],
         type: 'display'
       });
     }
@@ -42,17 +41,18 @@ function MathProblem({ problem, number }) {
     // Then handle inline math \(...\)
     const inlineRegex = /\\\((.*?)\\\)/gs;
     const inlineMatches = [];
+    let inlineMatch;
 
-    while ((match = inlineRegex.exec(text)) !== null) {
+    while ((inlineMatch = inlineRegex.exec(text)) !== null) {
       // Check if this match is inside a display math block
       const insideDisplay = displayMatches.some(
-        dm => match.index >= dm.start && match.index < dm.end
+        dm => inlineMatch.index >= dm.start && inlineMatch.index < dm.end
       );
       if (!insideDisplay) {
         inlineMatches.push({
-          start: match.index,
-          end: match.index + match[0].length,
-          content: match[1],
+          start: inlineMatch.index,
+          end: inlineMatch.index + inlineMatch[0].length,
+          content: inlineMatch[1],
           type: 'inline'
         });
       }
