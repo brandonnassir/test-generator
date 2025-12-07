@@ -64,13 +64,17 @@
 
 .problem-wrapper {
   page-break-inside: avoid;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid #d1d5db;
+  page-break-after: always;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+  min-height: 0;
+  max-height: 100vh;
+  overflow: hidden;
 }
 
 .problem-wrapper:last-child {
-  border-bottom: none;
+  page-break-after: auto;
 }
 
 .print-footer {
@@ -85,6 +89,11 @@
 
 /* Print-specific styles */
 @media print {
+  @page {
+    size: letter;
+    margin: 0.5in;
+  }
+
   .printable-test {
     padding: 0;
   }
@@ -97,8 +106,17 @@
     page-break-before: always;
   }
 
+  /* One problem per page */
   .problem-wrapper {
     page-break-inside: avoid;
+    page-break-after: always;
+    height: auto;
+    max-height: 9in; /* Letter height minus margins */
+    overflow: hidden;
+  }
+
+  .problem-wrapper:last-child {
+    page-break-after: auto;
   }
 
   /* Hide navigation and interactive elements during print */
@@ -117,75 +135,118 @@
   box-shadow: none;
   border: 1px solid #ddd;
   border-radius: 4px;
+  max-height: 100%;
+  overflow: hidden;
 }
 
 .printable-test .problem-header {
   background: #f9fafb;
-  padding: 1rem;
-  border-bottom: 2px solid #e5e7eb;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 0.5rem;
 }
 
 .printable-test .problem-number {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: bold;
   color: #111827;
+  margin-bottom: 0.25rem;
+}
+
+.printable-test .problem-meta {
+  gap: 0.25rem;
 }
 
 .printable-test .badge {
-  font-size: 0.75rem;
-  padding: 0.25rem 0.5rem;
-  margin: 0.25rem;
+  font-size: 0.65rem;
+  padding: 0.15rem 0.4rem;
+  margin: 0.1rem;
 }
 
 .printable-test .problem-content {
-  padding: 1.5rem;
-  line-height: 1.6;
+  padding: 0.75rem;
+  line-height: 1.5;
 }
 
 .printable-test .problem-text {
-  font-size: 1rem;
-  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
 }
 
 .printable-test .answer-options {
-  margin-top: 1rem;
+  margin-top: 0.5rem;
+  gap: 0.4rem;
 }
 
 .printable-test .option {
-  margin: 0.5rem 0;
-  padding: 0.75rem;
+  margin: 0.25rem 0;
+  padding: 0.5rem 0.75rem;
   border: 1px solid #d1d5db;
   border-radius: 4px;
+}
+
+.printable-test .option-label {
+  width: 24px;
+  height: 24px;
+  font-size: 0.8rem;
+}
+
+.printable-test .option-text {
+  font-size: 0.85rem;
 }
 
 .printable-test .passage-container {
   background: #f9fafb;
   border-left: 3px solid #2563eb;
-  padding: 1rem;
-  margin-bottom: 1.5rem;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
   border: 1px solid #e5e7eb;
   border-left-width: 3px;
+  max-height: 5in;
+  overflow: hidden;
+}
+
+.printable-test .passage-text {
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.printable-test .passage-label {
+  font-size: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Math display adjustments for print */
+.printable-test .math-display {
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+}
+
+/* Student answer section for print */
+.printable-test .student-answer {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
 }
 
 /* Graphics coming soon message for print */
 .printable-test .graphics-coming-soon {
-  margin: 1rem 0;
-  padding: 1rem 1.25rem;
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
   background: #fef3c7;
-  border: 2px dashed #d97706;
-  border-radius: 6px;
+  border: 1px dashed #d97706;
+  border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .printable-test .graphics-icon {
-  font-size: 1.25rem;
+  font-size: 1rem;
 }
 
 .printable-test .graphics-text {
-  font-size: 0.95rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: #92400e;
   font-style: italic;

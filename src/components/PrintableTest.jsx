@@ -57,20 +57,11 @@ function PrintableTest({ testData, testType, selectedModule, currentSubject }) {
         <h1>SAT Adaptive Test</h1>
         <div className="test-metadata">
           <p>Generated: {new Date().toLocaleDateString()}</p>
-          {testType === 'both' && <p>Complete Test (Math & English)</p>}
+          {testType === 'both' && <p>Complete Test (English & Math)</p>}
           {testType === 'math_only' && <p>Math Section Only</p>}
           {testType === 'english_only' && <p>English Section Only</p>}
         </div>
       </div>
-
-      {/* Render Math sections */}
-      {(testType === 'both' || testType === 'math_only') && mathTest && (
-        <>
-          {renderModule('math', 'module_1', 'Module 1')}
-          {selectedModule === '2A' && renderModule('math', 'module_2A', 'Module 2A (Harder)')}
-          {selectedModule === '2B' && renderModule('math', 'module_2B', 'Module 2B (Easier)')}
-        </>
-      )}
 
       {/* Render English sections */}
       {(testType === 'both' || testType === 'english_only') && englishTest && (
@@ -78,6 +69,15 @@ function PrintableTest({ testData, testType, selectedModule, currentSubject }) {
           {renderModule('english', 'module_1', 'Module 1')}
           {selectedModule === '2A' && renderModule('english', 'module_2A', 'Module 2A (Harder)')}
           {selectedModule === '2B' && renderModule('english', 'module_2B', 'Module 2B (Easier)')}
+        </>
+      )}
+
+      {/* Render Math sections */}
+      {(testType === 'both' || testType === 'math_only') && mathTest && (
+        <>
+          {renderModule('math', 'module_1', 'Module 1')}
+          {selectedModule === '2A' && renderModule('math', 'module_2A', 'Module 2A (Harder)')}
+          {selectedModule === '2B' && renderModule('math', 'module_2B', 'Module 2B (Easier)')}
         </>
       )}
 
