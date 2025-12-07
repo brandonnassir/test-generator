@@ -10,16 +10,16 @@ function App() {
     <div className="App">
       <nav className="app-navigation">
         <button 
-          className={`nav-button ${currentView === 'generator' ? 'active' : ''}`}
-          onClick={() => setCurrentView('generator')}
-        >
-          Generate Test
-        </button>
-        <button 
           className={`nav-button ${currentView === 'analytics' ? 'active' : ''}`}
           onClick={() => setCurrentView('analytics')}
         >
           Dashboard
+        </button>
+        <button 
+          className={`nav-button ${currentView === 'generator' ? 'active' : ''}`}
+          onClick={() => setCurrentView('generator')}
+        >
+          Generate Test
         </button>
       </nav>
       
