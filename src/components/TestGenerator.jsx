@@ -119,11 +119,9 @@ function TestGenerator() {
           <div className="info-section">
             <h3>About This System</h3>
             <ul>
-              <li>Tests are assembled from 100,000+ pre-computed optimal solutions</li>
-              <li>Each solution uses Mixed Integer Linear Programming (MILP) for quality</li>
+              <li>Tests are assembled from 500,000,000+ pre-computed optimal solutions</li>
               <li>Module 1 establishes baseline performance</li>
               <li>Module 2 adapts based on your selected difficulty path</li>
-              <li>All problems sorted by ascending difficulty within each module</li>
             </ul>
           </div>
         </div>
