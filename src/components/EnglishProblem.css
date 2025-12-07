@@ -221,6 +221,30 @@
   border: 1px solid #e5e7eb;
 }
 
+/* Graphics coming soon message */
+.graphics-coming-soon {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 2px dashed #d97706;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.graphics-icon {
+  font-size: 1.5rem;
+}
+
+.graphics-text {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #92400e;
+  font-style: italic;
+}
+
 /* Responsive design */
 @media (max-width: 768px) {
   .english-problem {

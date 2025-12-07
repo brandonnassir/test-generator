@@ -134,9 +134,10 @@ function MathProblem({ problem, number }) {
           {renderTextWithLatex(problem.problem_text)}
         </div>
 
-        {problem.image === 'Yes' && problem.image_data && (
-          <div className="problem-image">
-            <img src={problem.image_data} alt="Problem diagram" />
+        {problem.image === 'Yes' && (
+          <div className="graphics-coming-soon">
+            <span className="graphics-icon">🖼️</span>
+            <span className="graphics-text">Graphics coming soon!</span>
           </div>
         )}
 
