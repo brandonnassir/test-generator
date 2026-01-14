@@ -153,9 +153,9 @@ function AnalyticsDashboard() {
   return (
     <div className="analytics-dashboard">
       <header className="dashboard-header">
-        <h1>Practice Exams Analytics Dashboard</h1>
+        <h1>SAT Analytics Dashboard</h1>
         <p className="subtitle">
-          Interactive insights into SAT exam structure and difficulty patterns
+          Explore the patterns behind official SAT practice exams to study more strategically
         </p>
       </header>
 

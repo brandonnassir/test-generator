@@ -37,7 +37,7 @@ function TestGenerator() {
     <div className="test-generator">
       <header className="generator-header">
         <h1>SAT Adaptive Test Generator</h1>
-        <p className="subtitle">Automatically assemble SAT Practice Tests</p>
+        <p className="subtitle">Practice with tests that statistically mirror official SAT exams</p>
       </header>
 
       {!testData ? (
@@ -117,11 +117,12 @@ function TestGenerator() {
           )}
 
           <div className="info-section">
-            <h3>About This System</h3>
+            <h3>How It Works</h3>
             <ul>
-              <li>Tests are assembled from 500,000,000+ pre-computed optimal solutions</li>
-              <li>Module 1 establishes baseline performance</li>
-              <li>Module 2 adapts based on your selected difficulty path</li>
+              <li>Tests are assembled from 500,000,000+ pre-computed optimal solutions using MILP optimization</li>
+              <li>Module 1 establishes baseline with questions matching official difficulty distributions</li>
+              <li>Module 2 adapts based on your selected difficulty path, just like the real SAT</li>
+              <li>Each test follows the same structural blueprint as official College Board exams</li>
             </ul>
           </div>
         </div>
