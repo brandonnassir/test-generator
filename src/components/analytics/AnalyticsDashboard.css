@@ -71,6 +71,14 @@
   gap: 15px;
 }
 
+.data-note {
+  max-width: 640px;
+  margin: 0 auto 20px;
+  color: #6b7280;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 .summary-card {
   background: white;
   padding: 18px 22px;

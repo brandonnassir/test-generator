@@ -1,8 +1,7 @@
-import React from 'react';
-import { getUniqueValues } from '../../utils/dataLoader';
+import { getUniqueValues, moduleNames } from '../../utils/dataLoader';
 import './FilterPanel.css';
 
-function FilterPanel({ filters, currentData, onFilterChange, onSubjectChange, onReset }) {
+function FilterPanel({ subject, filters, currentData, onFilterChange, onSubjectChange, onReset }) {
   // Get unique values for each filter
   const tests = getUniqueValues(currentData, 'Test #');
   const moduleTypes = getUniqueValues(currentData, 'Module_Type');
@@ -10,13 +9,6 @@ function FilterPanel({ filters, currentData, onFilterChange, onSubjectChange, on
   const skills = getUniqueValues(currentData, 'Skill');
   const questionNumbers = getUniqueValues(currentData, 'Question Number');
   const difficulties = [1, 2, 3];
-
-  // Helper function to get display name for module
-  const getModuleDisplay = (type) => {
-    if (type === '2A') return 'Module 2 (Hard)';
-    if (type === '2B') return 'Module 2 (Easy)';
-    return `Module ${type}`;
-  };
 
   // Handle multi-select toggle
   const handleMultiSelectToggle = (filterName, value) => {
@@ -42,14 +34,14 @@ function FilterPanel({ filters, currentData, onFilterChange, onSubjectChange, on
           <label>Subject</label>
           <div className="toggle-buttons">
             <button
-              className={`toggle-btn ${filters.subject === 'math' ? 'active' : ''}`}
+              className={`toggle-btn ${subject === 'math' ? 'active' : ''}`}
               onClick={() => onSubjectChange('math')}
             >
               Math
             </button>
             <button
-              className={`toggle-btn ${filters.subject === 'english' ? 'active' : ''}`}
-              onClick={() => onSubjectChange('english')}
+              className={`toggle-btn ${subject === 'reading_writing' ? 'active' : ''}`}
+              onClick={() => onSubjectChange('reading_writing')}
             >
               Reading & Writing
             </button>
@@ -84,7 +76,7 @@ function FilterPanel({ filters, currentData, onFilterChange, onSubjectChange, on
                   checked={filters['Module_Type'].includes(type)}
                   onChange={() => handleMultiSelectToggle('Module_Type', type)}
                 />
-                <span>{getModuleDisplay(type)}</span>
+                <span>{moduleNames[type]}</span>
               </label>
             ))}
           </div>
@@ -175,7 +167,7 @@ function FilterPanel({ filters, currentData, onFilterChange, onSubjectChange, on
           )}
           {filters['Module_Type'].length > 0 && (
             <span className="filter-tag">
-              Module: {filters['Module_Type'].map(m => getModuleDisplay(m)).join(', ')}
+              Module: {filters['Module_Type'].map(m => moduleNames[m]).join(', ')}
               <button 
                 className="remove-filter"
                 onClick={() => onFilterChange('Module_Type', [])}

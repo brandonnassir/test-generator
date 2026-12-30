@@ -1,36 +1,27 @@
-import React, { useState } from 'react';
-import { generateTest } from '../services/api';
+import { useState } from 'react';
+import { generateTest } from '../generator';
 import TestViewer from './TestViewer';
 import './TestGenerator.css';
 
+const TEST_TYPES = { math_only: 'Math Only', english_only: 'English Only', both: 'Complete Test' };
+
 function TestGenerator() {
-  const [testData, setTestData] = useState(null);
+  const [test, setTest] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [testType, setTestType] = useState('math_only');
-  const [selectedModule, setSelectedModule] = useState('2A'); // '2A' for hard, '2B' for easy
+  const [selectedModule, setSelectedModule] = useState('2A'); // '2A' is the harder Module 2, '2B' the easier one
 
   const handleGenerateTest = async () => {
     setLoading(true);
     setError(null);
-    setTestData(null);
-
     try {
-      console.log('Generating test with type:', testType);
-      const data = await generateTest(testType);
-      console.log('Test data received an set to state:', data);
-      setTestData(data);
+      setTest(await generateTest(testType));
     } catch (err) {
-      console.error('Test generation failed:', err);
-      setError(err.message || 'Failed to generate test. Please try again.');
+      setError(err.message);
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleReset = () => {
-    setTestData(null);
-    setError(null);
   };
 
   return (
@@ -40,40 +31,33 @@ function TestGenerator() {
         <p className="subtitle">Practice with tests that statistically mirror official SAT exams</p>
       </header>
 
-      {!testData ? (
+      {test ? (
+        <TestViewer test={test} selectedModule={selectedModule} onReset={() => setTest(null)} />
+      ) : (
         <div className="generator-controls">
           <div className="control-section">
             <h2>Select Test Type</h2>
             <div className="test-type-buttons">
-              <button
-                className={`type-button ${testType === 'math_only' ? 'active' : ''}`}
-                onClick={() => setTestType('math_only')}
-              >
-                <span>Math Only</span>
-              </button>
-              <button
-                className={`type-button ${testType === 'english_only' ? 'active' : ''}`}
-                onClick={() => setTestType('english_only')}
-              >
-                <span>English Only</span>
-              </button>
-              <button
-                className={`type-button ${testType === 'both' ? 'active' : ''}`}
-                onClick={() => setTestType('both')}
-              >
-                <span>Complete Test</span>
-              </button>
+              {Object.entries(TEST_TYPES).map(([type, label]) => (
+                <button
+                  key={type}
+                  className={`type-button ${testType === type ? 'active' : ''}`}
+                  aria-pressed={testType === type}
+                  onClick={() => setTestType(type)}
+                >
+                  {label}
+                </button>
+              ))}
             </div>
           </div>
 
           <div className="control-section">
             <h2>Select Difficulty Path</h2>
-            <p className="helper-text">
-              Choose the adaptive module for Module 2 based on desired difficulty
-            </p>
+            <p className="helper-text">Choose the adaptive module for Module 2 based on desired difficulty</p>
             <div className="difficulty-buttons">
               <button
                 className={`difficulty-button ${selectedModule === '2B' ? 'active easy' : ''}`}
+                aria-pressed={selectedModule === '2B'}
                 onClick={() => setSelectedModule('2B')}
               >
                 <span>Standard Difficulty</span>
@@ -81,6 +65,7 @@ function TestGenerator() {
               </button>
               <button
                 className={`difficulty-button ${selectedModule === '2A' ? 'active hard' : ''}`}
+                aria-pressed={selectedModule === '2A'}
                 onClick={() => setSelectedModule('2A')}
               >
                 <span>Advanced Difficulty</span>
@@ -90,11 +75,7 @@ function TestGenerator() {
           </div>
 
           <div className="control-section">
-            <button
-              className="generate-button"
-              onClick={handleGenerateTest}
-              disabled={loading}
-            >
+            <button className="generate-button" onClick={handleGenerateTest} disabled={loading}>
               {loading ? (
                 <>
                   <span className="spinner"></span>
@@ -110,33 +91,25 @@ function TestGenerator() {
           </div>
 
           {error && (
-            <div className="error-message">
+            <div className="error-message" role="alert">
               <span className="error-icon">!</span>
-              <span>{error}</span>
+              <span>The test could not be generated. {error} Please try again.</span>
             </div>
           )}
 
           <div className="info-section">
             <h3>How It Works</h3>
             <ul>
-              <li>Tests are assembled from 500,000,000+ pre-computed optimal solutions using MILP optimization</li>
-              <li>Module 1 establishes baseline with questions matching official difficulty distributions</li>
-              <li>Module 2 adapts based on your selected difficulty path, just like the real SAT</li>
-              <li>Each test follows the same structural blueprint as official College Board exams</li>
+              <li>Each test is built on the spot, in your browser, with mixed integer linear programming (MILP)</li>
+              <li>Every module stays within the limits measured from the seven Bluebook practice exams: domains, skills, difficulty and question types</li>
+              <li>On the real SAT, your Module 1 answers decide which Module 2 you get. Here, you choose</li>
+              <li>Questions that need a figure are left out</li>
             </ul>
           </div>
         </div>
-      ) : (
-        <TestViewer
-          testData={testData}
-          testType={testType}
-          selectedModule={selectedModule}
-          onReset={handleReset}
-        />
       )}
     </div>
   );
 }
 
 export default TestGenerator;
-

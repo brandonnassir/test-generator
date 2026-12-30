@@ -1,4 +1,3 @@
-import React from 'react';
 import './Welcome.css';
 
 function Welcome({ onNavigate }) {
@@ -102,9 +101,9 @@ function Welcome({ onNavigate }) {
         <div className="method-content">
           <p>
             After mapping the exam structure from official practice tests, this tool reconstructs 
-            SAT exams with similar statistical properties using the full College Board item bank. 
-            With over <strong>3,000+ problems</strong> to choose from, there are roughly 
-            <strong>10<sup>100</sup> exam combinations</strong>!
+            SAT exams with similar statistical properties using the College Board question bank. 
+            With about <strong>2,500 questions</strong> to choose from, there are more than{' '}
+            <strong>10<sup>200</sup> possible exams</strong>!
           </p>
           <p>
             The algorithm uses <strong>Mixed Integer Linear Programming (MILP)</strong> to filter 

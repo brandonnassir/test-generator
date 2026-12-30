@@ -1,12 +1,6 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
+import { averageDifficulty, moduleNames } from '../../../utils/dataLoader';
 import './Heatmap.css';
-
-// Helper function to get display name for module
-const getModuleDisplay = (type) => {
-  if (type === '2A') return 'Module 2 (Hard)';
-  if (type === '2B') return 'Module 2 (Easy)';
-  return `Module ${type}`;
-};
 
 // Color interpolation for heatmap
 const getColor = (value, min = 1, max = 3) => {
@@ -31,81 +25,28 @@ const getColor = (value, min = 1, max = 3) => {
   }
 };
 
-function QuestionModuleHeatmap({ data }) {
-  const heatmapData = useMemo(() => {
-    // Get unique question numbers and module types
-    const questionNumbers = [...Array(27)].map((_, i) => i + 1);
-    const moduleTypes = ['1', '2A', '2B'];
-    
-    // Calculate average difficulty for each question-module combination
-    const matrix = {};
-    const moduleTotals = {};
-    const questionTotals = {};
-    
-    questionNumbers.forEach(qn => {
-      matrix[qn] = {};
-      moduleTypes.forEach(mt => {
-        const relevant = data.filter(row => 
-          row['Question Number'] === qn && row['Module_Type'] === mt
-        );
-        
-        if (relevant.length > 0) {
-          const avg = relevant.reduce((sum, row) => sum + row['Difficulty'], 0) / relevant.length;
-          matrix[qn][mt] = avg;
-          
-          // Accumulate for module averages
-          if (!moduleTotals[mt]) {
-            moduleTotals[mt] = { sum: 0, count: 0 };
-          }
-          moduleTotals[mt].sum += avg * relevant.length;
-          moduleTotals[mt].count += relevant.length;
-          
-          // Accumulate for question averages
-          if (!questionTotals[qn]) {
-            questionTotals[qn] = { sum: 0, count: 0 };
-          }
-          questionTotals[qn].sum += avg * relevant.length;
-          questionTotals[qn].count += relevant.length;
-        } else {
-          matrix[qn][mt] = null;
-        }
-      });
-    });
-    
-    // Calculate module averages
-    const moduleAvgs = {};
-    Object.keys(moduleTotals).forEach(mt => {
-      moduleAvgs[mt] = moduleTotals[mt].count > 0 
-        ? moduleTotals[mt].sum / moduleTotals[mt].count 
-        : 0;
-    });
-    
-    // Calculate overall test average
-    const overallSum = Object.values(moduleTotals).reduce((sum, mt) => sum + mt.sum, 0);
-    const overallCount = Object.values(moduleTotals).reduce((sum, mt) => sum + mt.count, 0);
-    const overallAvg = overallCount > 0 ? overallSum / overallCount : 0;
-    
-    return {
-      matrix,
-      moduleAvgs,
-      overallAvg,
-      questionNumbers,
-      moduleTypes
+const moduleTypes = Object.keys(moduleNames);
+
+function QuestionModuleHeatmap({ data, questionsPerModule }) {
+  const { matrix, moduleAvgs, overallAvg, questionNumbers } = useMemo(() => {
+    // Average difficulty of the matching questions, or null when a filter leaves none
+    const averageOf = (matches) => {
+      const rows = data.filter(matches);
+      return rows.length > 0 ? averageDifficulty(rows) : null;
     };
-  }, [data]);
+    const byModule = (average) => Object.fromEntries(moduleTypes.map(mt => [mt, average(mt)]));
+    const questionNumbers = Array.from({ length: questionsPerModule }, (_, i) => i + 1);
 
-  if (data.length === 0) {
-    return (
-      <div className="chart-container full-width">
-        <h3>Average Difficulty by Question Number and Module Type</h3>
-        <div className="no-data">
-          <p>No data available. Please select at least one test to view this heatmap.</p>
-        </div>
-      </div>
-    );
-  }
-
-  const { matrix, moduleAvgs, overallAvg, questionNumbers, moduleTypes } = heatmapData;
+    return {
+      questionNumbers,
+      matrix: Object.fromEntries(questionNumbers.map(qn => [
+        qn,
+        byModule(mt => averageOf(row => row['Question Number'] === qn && row['Module_Type'] === mt)),
+      ])),
+      moduleAvgs: byModule(mt => averageOf(row => row['Module_Type'] === mt)),
+      overallAvg: averageDifficulty(data),
+    };
+  }, [data, questionsPerModule]);
 
   return (
     <div className="chart-container full-width">
@@ -120,7 +61,7 @@ function QuestionModuleHeatmap({ data }) {
                 <th className="header-cell">Question #</th>
                 {moduleTypes.map(mt => (
                   <th key={mt} className="header-cell module-header">
-                    {getModuleDisplay(mt)}
+                    {moduleNames[mt]}
                   </th>
                 ))}
               </tr>
@@ -140,7 +81,7 @@ function QuestionModuleHeatmap({ data }) {
                           color: value !== null && value >= 2 ? 'white' : 'black',
                           fontWeight: 'bold'
                         }}
-                        title={value !== null ? `Q${qn}, ${getModuleDisplay(mt)}: ${value.toFixed(2)}` : 'No data'}
+                        title={value !== null ? `Q${qn}, ${moduleNames[mt]}: ${value.toFixed(2)}` : 'No data'}
                       >
                         {value !== null ? value.toFixed(2) : '—'}
                       </td>
@@ -161,8 +102,8 @@ function QuestionModuleHeatmap({ data }) {
           <div className="legend-divider"></div>
           {moduleTypes.map(mt => (
             <div key={mt} className="legend-item">
-              <span className="legend-label">{getModuleDisplay(mt)}:</span>
-              <span className="legend-value">{moduleAvgs[mt].toFixed(2)}</span>
+              <span className="legend-label">{moduleNames[mt]}:</span>
+              <span className="legend-value">{moduleAvgs[mt] !== null ? moduleAvgs[mt].toFixed(2) : '—'}</span>
             </div>
           ))}
           <div className="legend-divider"></div>

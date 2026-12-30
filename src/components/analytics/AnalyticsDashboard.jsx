@@ -1,141 +1,32 @@
-import React, { useState, useEffect } from 'react';
-import { loadCSV, processData } from '../../utils/dataLoader';
+import { useEffect, useState } from 'react';
+import { averageDifficulty, loadExamLabels } from '../../utils/dataLoader';
 import FilterPanel from './FilterPanel';
 import VisualizationGrid from './VisualizationGrid';
 import './AnalyticsDashboard.css';
 
+const NO_FILTERS = {
+  'Test #': [],
+  'Module_Type': [],
+  'Domain': [],
+  'Skill': [],
+  'Difficulty': [],
+  'Question Number': 'all',
+};
+
+const passes = (row, filters) =>
+  Object.entries(filters).every(([field, wanted]) =>
+    Array.isArray(wanted) ? wanted.length === 0 || wanted.includes(row[field]) : wanted === 'all' || wanted === row[field],
+  );
+
 function AnalyticsDashboard() {
-  const [mathData, setMathData] = useState([]);
-  const [englishData, setEnglishData] = useState([]);
-  const [filteredData, setFilteredData] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [exams, setExams] = useState(null);
   const [error, setError] = useState(null);
-  
-  const [filters, setFilters] = useState({
-    subject: 'math',
-    'Test #': [],
-    'Module_Type': [],
-    'Domain': [],
-    'Skill': [],
-    'Difficulty': [],
-    'Question Number': 'all'
-  });
+  const [subject, setSubject] = useState('math');
+  const [filters, setFilters] = useState(NO_FILTERS);
 
-  // Load CSV data on component mount
   useEffect(() => {
-    const loadData = async () => {
-      try {
-        setLoading(true);
-        
-        // Load both CSV files
-        const [mathRaw, englishRaw] = await Promise.all([
-          loadCSV('/sat_math_questions.csv'),
-          loadCSV('/sat_rw_questions.csv')
-        ]);
-        
-        // Process the data
-        const processedMath = processData(mathRaw, 'math');
-        const processedEnglish = processData(englishRaw, 'english');
-        
-        setMathData(processedMath);
-        setEnglishData(processedEnglish);
-        setFilteredData(processedMath); // Default to math
-        
-        setLoading(false);
-      } catch (err) {
-        console.error('Error loading data:', err);
-        setError('Failed to load data. Please ensure CSV files are accessible.');
-        setLoading(false);
-      }
-    };
-    
-    loadData();
+    loadExamLabels().then(setExams, (err) => setError(err.message));
   }, []);
-
-  // Apply filters whenever filters change
-  useEffect(() => {
-    const currentData = filters.subject === 'math' ? mathData : englishData;
-    
-    // Apply multi-select filters
-    const filtered = currentData.filter(row => {
-      // Test # filter (multi-select)
-      if (filters['Test #'].length > 0 && !filters['Test #'].includes(row['Test #'])) {
-        return false;
-      }
-      
-      // Module Type filter (multi-select)
-      if (filters['Module_Type'].length > 0 && !filters['Module_Type'].includes(row['Module_Type'])) {
-        return false;
-      }
-      
-      // Domain filter (multi-select)
-      if (filters['Domain'].length > 0 && !filters['Domain'].includes(row['Domain'])) {
-        return false;
-      }
-      
-      // Skill filter (multi-select)
-      if (filters['Skill'].length > 0 && !filters['Skill'].includes(row['Skill'])) {
-        return false;
-      }
-      
-      // Difficulty filter (multi-select)
-      if (filters['Difficulty'].length > 0 && !filters['Difficulty'].includes(row['Difficulty'])) {
-        return false;
-      }
-      
-      // Question Number filter (single select)
-      if (filters['Question Number'] !== 'all' && row['Question Number'] !== filters['Question Number']) {
-        return false;
-      }
-      
-      return true;
-    });
-    
-    setFilteredData(filtered);
-  }, [filters, mathData, englishData]);
-
-  const handleFilterChange = (filterName, value) => {
-    setFilters(prev => ({
-      ...prev,
-      [filterName]: value
-    }));
-  };
-
-  const handleSubjectChange = (subject) => {
-    // Reset filters when changing subject
-    setFilters({
-      subject: subject,
-      'Test #': [],
-      'Module_Type': [],
-      'Domain': [],
-      'Skill': [],
-      'Difficulty': [],
-      'Question Number': 'all'
-    });
-  };
-
-  const resetFilters = () => {
-    setFilters({
-      ...filters,
-      'Test #': [],
-      'Module_Type': [],
-      'Domain': [],
-      'Skill': [],
-      'Difficulty': [],
-      'Question Number': 'all'
-    });
-  };
-
-  if (loading) {
-    return (
-      <div className="analytics-dashboard">
-        <div className="loading-container">
-          <div className="spinner"></div>
-          <p>Loading SAT analytics data...</p>
-        </div>
-      </div>
-    );
-  }
 
   if (error) {
     return (
@@ -148,48 +39,60 @@ function AnalyticsDashboard() {
     );
   }
 
-  const currentData = filters.subject === 'math' ? mathData : englishData;
+  if (!exams) {
+    return (
+      <div className="analytics-dashboard">
+        <div className="loading-container">
+          <div className="spinner"></div>
+          <p>Loading SAT analytics data...</p>
+        </div>
+      </div>
+    );
+  }
+
+  const labeled = exams[subject].filter((row) => row['Difficulty']);
+  const unlabeledCount = exams[subject].length - labeled.length;
+  const filtered = labeled.filter((row) => passes(row, filters));
 
   return (
     <div className="analytics-dashboard">
       <header className="dashboard-header">
         <h1>SAT Analytics Dashboard</h1>
-        <p className="subtitle">
-          Explore the patterns behind official SAT practice exams to study more strategically
-        </p>
+        <p className="subtitle">Explore the patterns behind official SAT practice exams to study more strategically</p>
       </header>
 
       <FilterPanel
+        subject={subject}
         filters={filters}
-        currentData={currentData}
-        onFilterChange={handleFilterChange}
-        onSubjectChange={handleSubjectChange}
-        onReset={resetFilters}
+        currentData={labeled}
+        onFilterChange={(field, value) => setFilters({ ...filters, [field]: value })}
+        onSubjectChange={(next) => {
+          setSubject(next);
+          setFilters(NO_FILTERS);
+        }}
+        onReset={() => setFilters(NO_FILTERS)}
       />
 
       <div className="data-summary">
         <div className="summary-card">
           <h3>Total Questions</h3>
-          <p className="summary-value">{filteredData.length}</p>
+          <p className="summary-value">{filtered.length}</p>
         </div>
         <div className="summary-card">
           <h3>Average Difficulty</h3>
-          <p className="summary-value">
-            {filteredData.length > 0 
-              ? (filteredData.reduce((sum, row) => sum + row['Difficulty'], 0) / filteredData.length).toFixed(2)
-              : 'N/A'}
-          </p>
+          <p className="summary-value">{filtered.length > 0 ? averageDifficulty(filtered).toFixed(2) : 'N/A'}</p>
         </div>
       </div>
+      {unlabeledCount > 0 && (
+        <p className="data-note">
+          {unlabeledCount} of the {exams[subject].length} questions in these exams have no domain, skill or difficulty label, so
+          they are not counted here.
+        </p>
+      )}
 
-      <VisualizationGrid 
-        data={filteredData}
-        subject={filters.subject}
-        allData={currentData}
-      />
+      <VisualizationGrid data={filtered} allData={labeled} />
     </div>
   );
 }
 
 export default AnalyticsDashboard;
-

@@ -1,358 +1,81 @@
-# SAT Test Generator - React Frontend
+# SAT Test Generator
 
-A React-based frontend for the SAT Adaptive Test Assembly System. This application allows users to generate and preview SAT practice tests that are automatically assembled using Mixed Integer Linear Programming (MILP) optimization.
+See how the SAT is put together, and generate practice tests that follow the same blueprint.
 
-## Features
+**Live site:** https://spiffy-zuccutto-9f6d72.netlify.app
 
-✅ **Three Test Modes:**
-- Math Only
-- English Only
-- Full Test (Both sections)
+- **Dashboard:** charts of question difficulty, domain and skill across the seven practice exams in the College Board's Bluebook app (tests 4 to 10).
+- **Test generator:** builds a new math test, reading and writing test, or complete test in a second or two, then shows it question by question or saves it as a PDF.
 
-✅ **Adaptive Difficulty:**
-- Standard Path (Module 2B - Easier)
-- Challenge Path (Module 2A - Harder)
+Everything runs in the browser. There is no server or database.
 
-✅ **Smart Rendering:**
-- LaTeX math expressions using KaTeX
-- HTML-formatted English passages
-- Responsive problem display
+## How a test is built
 
-✅ **Interactive Navigation:**
-- Module switching
-- Problem-by-problem navigation
-- Progress indicators
+Picking questions for a test is an integer programming problem.
 
-✅ **Clean UI:**
-- Modern, aesthetic design
-- Mobile responsive
-- Smooth transitions and animations
+1. **Measure the real exams.** For every module, path and full test, `optimizer/milp_parameters.py` finds the fewest and most questions of each domain, skill, difficulty and answer type that any of the seven exams has, plus the average difficulty.
+2. **Clean the question bank.** `optimizer/prepare_questions.py` repairs what it can and leaves out questions that can't be used. 2,519 of 2,970 remain.
+3. **Solve.** The browser gives each question a random score, then asks the [HiGHS](https://highs.dev) solver for the highest-scoring set that follows every rule.
 
-✅ **PDF Export:**
-- Export complete tests via browser print
-- Print-optimized formatting
-- Perfect math rendering (KaTeX)
-- User-controlled file naming
-- Preview before saving
+| Part of the model | Meaning |
+| --- | --- |
+| Choices | `x[question, module]` is 1 if the question goes in that module, otherwise 0 |
+| Modules | 1, 2A (harder) and 2B (easier), with 22 math or 27 reading and writing questions each |
+| Rules | Each question is used at most once. Counts stay within the limits from step 1 for each module, for each path (1 + 2A and 1 + 2B) and for the whole test. Average difficulty stays within 0.1 of the real exams |
+| Objective | The highest total of random scores, so every run gives a different test |
 
-## Installation
+Each finished test is checked against every rule again before it is shown. Two tests share about 6% of their questions on average.
 
-```bash
-# Install dependencies
+Every test has a Test ID. The same ID always gives the same test, as long as the question files don't change.
+
+## Run it
+
+Needs [Node.js](https://nodejs.org) 22.12 or newer.
+
+```
 npm install
-
-# Start development server
-npm start
-
-# Build for production
-npm run build
+npm start        # open the site locally
+npm test         # run the automated tests
+npm run build    # make the version Netlify publishes, in build/
 ```
 
-The app will open at [http://localhost:3000](http://localhost:3000)
+## Rebuild the data
 
-## Project Structure
-
-```
-test_gen_app/
-├── public/
-│   └── index.html
-├── src/
-│   ├── components/
-│   │   ├── TestGenerator.jsx      # Main test generation UI
-│   │   ├── TestGenerator.css
-│   │   ├── TestViewer.jsx         # Test preview interface
-│   │   ├── TestViewer.css
-│   │   ├── PrintableTest.jsx      # PDF export component
-│   │   ├── PrintableTest.css
-│   │   ├── MathProblem.jsx        # Math problem display
-│   │   ├── MathProblem.css
-│   │   ├── EnglishProblem.jsx     # English problem display
-│   │   └── EnglishProblem.css
-│   ├── services/
-│   │   └── api.js                 # API communication layer
-│   ├── App.js
-│   ├── App.css
-│   ├── index.js
-│   └── index.css
-├── package.json
-└── README.md
-```
-
-## API Integration
-
-### Endpoint
-```
-https://sftbt9qzb6.execute-api.us-east-1.amazonaws.com/dev/ops/generate-random-test
-```
-
-### Request Parameters
-```javascript
-test_type: 'math_only' | 'english_only' | 'both'
-```
-
-### Response Format
-
-**Math Only:**
-```json
-{
-  "test_id": 1,
-  "test_type": "math_only",
-  "module_1": [array of 22 problems],
-  "module_2A": [array of 22 problems],
-  "module_2B": [array of 22 problems]
-}
-```
-
-**English Only:**
-```json
-{
-  "test_id": 1,
-  "test_type": "english_only",
-  "module_1": [array of 27 problems],
-  "module_2A": [array of 27 problems],
-  "module_2B": [array of 27 problems]
-}
-```
-
-**Both:**
-```json
-{
-  "test_type": "both",
-  "math": { /* math test structure */ },
-  "english": { /* english test structure */ }
-}
-```
-
-## Key Components
-
-### TestGenerator
-Main component that handles:
-- Test type selection (Math/English/Both)
-- Difficulty path selection (2A/2B)
-- Test generation via API
-- Loading and error states
-
-### TestViewer
-Displays generated tests with:
-- Module switching (Module 1, Module 2A/2B)
-- Subject switching (for 'both' mode)
-- Problem navigation
-- Progress tracking
-
-### MathProblem
-Renders math problems with:
-- LaTeX expression support (inline and display)
-- Multiple choice options
-- Student answer input (for SA type)
-- Problem metadata badges
-
-### EnglishProblem
-Renders English problems with:
-- HTML-formatted passages
-- Problem text with formatting
-- Multiple choice options
-- Linguistic metrics (surprisal)
-
-## LaTeX Rendering
-
-Math expressions are rendered using **KaTeX** and **react-katex**:
-
-- **Inline math:** `\( expression \)` → Renders inline
-- **Display math:** `\[ expression \]` → Renders centered block
-
-Example:
-```
-Problem text: "What is \(x^2 + 5\)?"
-Renders as: "What is x² + 5?"
-```
-
-## HTML Rendering in English
-
-English passages may contain HTML tags like:
-- `<b>Text 1</b>` - Bold text
-- `<i>italics</i>` - Italic text
-- `<p>paragraph</p>` - Paragraphs
-- `<blockquote>quote</blockquote>` - Block quotes
-
-These are safely rendered using `dangerouslySetInnerHTML`.
-
-## User Flow
-
-1. **Select Test Type:** Choose Math, English, or Both
-2. **Select Difficulty:** Choose Standard (2B) or Challenge (2A) path
-3. **Generate Test:** Click "Generate Test" button
-4. **View Test:** Navigate through problems
-   - Module 1 → All students
-   - Module 2A/2B → Based on selected difficulty
-5. **Generate New:** Click "Generate New Test" to start over
-
-## Adaptive Testing Logic
+Only needed after changing something in `data/` or `optimizer/`. Run these from the project folder. They use plain Python, with nothing to install.
 
 ```
-Module 1 (Baseline Assessment)
-       │
-       ↓
-   User Selects Path
-       │
-   ┌───┴───┐
-   ↓       ↓
-Module 2A  Module 2B
-(Harder)   (Easier)
+python optimizer/milp_parameters.py      # writes public/data/rules.json
+python optimizer/prepare_questions.py    # writes the question files, and the list of what was left out
 ```
 
-## Styling Approach
+There is also a Python version of the generator, useful for building many tests at once:
 
-- **Color Scheme:**
-  - Primary: #4A90E2 (Blue)
-  - Success: #50C878 (Green)
-  - Warning: #FF6B6B (Red)
-  - Gradients: Purple-Blue for CTAs
-
-- **Typography:**
-  - System fonts for performance
-  - Clear hierarchy with font sizes
-  - Generous line spacing (1.6-1.8)
-
-- **Spacing:**
-  - Consistent padding/margins
-  - Card-based layouts
-  - Breathing room between elements
-
-- **Interactions:**
-  - Smooth transitions (0.2s)
-  - Hover effects with transform
-  - Visual feedback on all clickable elements
-
-## Dependencies
-
-- **react:** ^18.2.0
-- **react-dom:** ^18.2.0
-- **react-scripts:** 5.0.1
-- **katex:** ^0.16.9 (LaTeX rendering)
-- **react-katex:** ^3.0.1 (React wrapper for KaTeX)
-
-## Development
-
-```bash
-# Start development server with hot reload
-npm start
-
-# Run tests
-npm test
-
-# Build optimized production bundle
-npm run build
-
-# Eject from Create React App (not recommended)
-npm run eject
+```
+pip install -r optimizer/requirements.txt
+python optimizer/milp_algo.py math --count 20
+python optimizer/analyze_solutions.py optimizer/solutions_math.json
 ```
 
-## Deployment
+The last step checks each test against every rule and compares the set with the real exams.
 
-### Option 1: AWS Amplify
+## Where things are
 
-```bash
-npm run build
-# Upload build/ folder to Amplify
-```
+| Folder | Contents |
+| --- | --- |
+| `data/exams/` | The seven practice exams, with a domain, skill and difficulty for each question |
+| `data/question_bank/` | The saved question bank, and `left_out.csv`, which gives the reason for every question left out |
+| `optimizer/` | The Python scripts |
+| `public/data/` | The rules, questions and exam labels the site loads. The scripts write these files |
+| `src/generator/` | The integer programming model and solver that run in the browser |
+| `src/components/` | The pages |
+| `tests/` | The automated tests |
 
-### Option 2: Netlify
+## Known limits
 
-```bash
-npm run build
-# Drag build/ folder to Netlify
-```
+- There is no answer key.
+- Questions that need a figure are left out, because the images were never saved. This leaves only 8 questions for "Two-variable data: Models and scatterplots", so those come up often.
+- The question text was extracted automatically. Many errors have been fixed, but some may remain.
+- 20 reading and writing questions in the exam files have no labels, so the limits and the dashboard don't count them.
+- For 89 of the 543 labeled reading and writing questions that are in both the exams and the bank, the two files give different difficulty levels.
 
-### Option 3: S3 + CloudFront
-
-```bash
-npm run build
-aws s3 sync build/ s3://your-bucket-name
-```
-
-## Environment Variables
-
-Create a `.env` file for environment-specific configuration:
-
-```env
-REACT_APP_API_URL=https://sftbt9qzb6.execute-api.us-east-1.amazonaws.com/dev/ops
-```
-
-Then update `api.js`:
-```javascript
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://...';
-```
-
-## Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-- Mobile browsers (iOS Safari, Chrome)
-
-## Performance Optimizations
-
-- React.StrictMode for development
-- Code splitting (automatic with CRA)
-- Lazy loading for heavy components (future)
-- KaTeX for fast math rendering
-- Efficient re-rendering with proper keys
-
-## Accessibility
-
-- Semantic HTML structure
-- Keyboard navigation support
-- ARIA labels (can be enhanced)
-- Color contrast compliance
-- Screen reader friendly
-
-## Known Limitations
-
-1. Image data URLs not yet implemented
-2. No answer tracking/grading (preview only)
-3. No timer functionality
-4. No test saving/sharing
-
-## Future Enhancements
-
-- [ ] Answer selection and tracking
-- [ ] Test timer
-- [ ] Score calculation
-- [ ] Test history
-- [ ] Print/export test
-- [ ] User authentication
-- [ ] Test analytics
-- [ ] Bookmarking problems
-- [ ] Notes and highlighting
-
-## Troubleshooting
-
-### LaTeX not rendering:
-- Check KaTeX CSS is imported
-- Verify expressions use correct syntax
-- Check browser console for errors
-
-### API errors:
-- Verify API endpoint URL
-- Check CORS configuration
-- Verify Lambda function is working
-- Check browser network tab
-
-### Build errors:
-- Delete node_modules and reinstall
-- Clear npm cache: `npm cache clean --force`
-- Check Node version compatibility
-
-## Contributing
-
-[Your contribution guidelines]
-
-## License
-
-[Your license]
-
-## Contact
-
-[Your contact information]
-
+The questions belong to the College Board. SAT and Bluebook are its trademarks. This project is not affiliated with or endorsed by the College Board.

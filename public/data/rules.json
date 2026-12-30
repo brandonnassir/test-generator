@@ -1,0 +1,1223 @@
+{
+ "math": {
+  "module_length": 22,
+  "question_order": null,
+  "constraints": {
+   "domain_range_by_module": {
+    "1": {
+     "Algebra": {
+      "min": 4,
+      "max": 10
+     },
+     "Advanced Math": {
+      "min": 7,
+      "max": 9
+     },
+     "Problem-Solving and Data Analysis": {
+      "min": 2,
+      "max": 5
+     },
+     "Geometry and Trigonometry": {
+      "min": 3,
+      "max": 4
+     }
+    },
+    "2A": {
+     "Algebra": {
+      "min": 5,
+      "max": 11
+     },
+     "Advanced Math": {
+      "min": 5,
+      "max": 8
+     },
+     "Problem-Solving and Data Analysis": {
+      "min": 2,
+      "max": 6
+     },
+     "Geometry and Trigonometry": {
+      "min": 2,
+      "max": 5
+     }
+    },
+    "2B": {
+     "Algebra": {
+      "min": 6,
+      "max": 11
+     },
+     "Advanced Math": {
+      "min": 4,
+      "max": 7
+     },
+     "Problem-Solving and Data Analysis": {
+      "min": 3,
+      "max": 6
+     },
+     "Geometry and Trigonometry": {
+      "min": 2,
+      "max": 5
+     }
+    }
+   },
+   "skill_range_by_module": {
+    "1": {
+     "Linear equations in one variable": {
+      "min": 1,
+      "max": 2
+     },
+     "Linear functions": {
+      "min": 1,
+      "max": 2
+     },
+     "Linear equations in two variables": {
+      "min": 1,
+      "max": 3
+     },
+     "Systems of two linear equations in two variables": {
+      "min": 0,
+      "max": 3
+     },
+     "Linear inequalities in one or two variables": {
+      "min": 0,
+      "max": 2
+     },
+     "Equivalent expressions": {
+      "min": 0,
+      "max": 2
+     },
+     "Nonlinear equations in one variable and systems of equations in two variables": {
+      "min": 2,
+      "max": 4
+     },
+     "Nonlinear functions": {
+      "min": 3,
+      "max": 6
+     },
+     "Ratios, rates, proportional relationships, and units": {
+      "min": 0,
+      "max": 1
+     },
+     "Percentages": {
+      "min": 0,
+      "max": 1
+     },
+     "One-variable data: Distributions and measures of center and spread": {
+      "min": 0,
+      "max": 1
+     },
+     "Two-variable data: Models and scatterplots": {
+      "min": 0,
+      "max": 1
+     },
+     "Probability and conditional probability": {
+      "min": 0,
+      "max": 1
+     },
+     "Inference from sample statistics and margin of error": {
+      "min": 0,
+      "max": 1
+     },
+     "Evaluating Statistical Claims: Observational Studies and Experiments": {
+      "min": 0,
+      "max": 0
+     },
+     "Area and volume": {
+      "min": 0,
+      "max": 1
+     },
+     "Lines, angles, and triangles": {
+      "min": 1,
+      "max": 1
+     },
+     "Right triangles and trigonometry": {
+      "min": 0,
+      "max": 1
+     },
+     "Circles": {
+      "min": 0,
+      "max": 2
+     }
+    },
+    "2A": {
+     "Linear equations in one variable": {
+      "min": 0,
+      "max": 2
+     },
+     "Linear functions": {
+      "min": 1,
+      "max": 3
+     },
+     "Linear equations in two variables": {
+      "min": 1,
+      "max": 3
+     },
+     "Systems of two linear equations in two variables": {
+      "min": 0,
+      "max": 3
+     },
+     "Linear inequalities in one or two variables": {
+      "min": 0,
+      "max": 2
+     },
+     "Equivalent expressions": {
+      "min": 0,
+      "max": 2
+     },
+     "Nonlinear equations in one variable and systems of equations in two variables": {
+      "min": 1,
+      "max": 3
+     },
+     "Nonlinear functions": {
+      "min": 2,
+      "max": 5
+     },
+     "Ratios, rates, proportional relationships, and units": {
+      "min": 0,
+      "max": 1
+     },
+     "Percentages": {
+      "min": 0,
+      "max": 1
+     },
+     "One-variable data: Distributions and measures of center and spread": {
+      "min": 0,
+      "max": 2
+     },
+     "Two-variable data: Models and scatterplots": {
+      "min": 0,
+      "max": 1
+     },
+     "Probability and conditional probability": {
+      "min": 0,
+      "max": 1
+     },
+     "Inference from sample statistics and margin of error": {
+      "min": 0,
+      "max": 1
+     },
+     "Evaluating Statistical Claims: Observational Studies and Experiments": {
+      "min": 0,
+      "max": 0
+     },
+     "Area and volume": {
+      "min": 0,
+      "max": 1
+     },
+     "Lines, angles, and triangles": {
+      "min": 1,
+      "max": 2
+     },
+     "Right triangles and trigonometry": {
+      "min": 0,
+      "max": 2
+     },
+     "Circles": {
+      "min": 0,
+      "max": 1
+     }
+    },
+    "2B": {
+     "Linear equations in one variable": {
+      "min": 1,
+      "max": 3
+     },
+     "Linear functions": {
+      "min": 1,
+      "max": 4
+     },
+     "Linear equations in two variables": {
+      "min": 1,
+      "max": 3
+     },
+     "Systems of two linear equations in two variables": {
+      "min": 1,
+      "max": 3
+     },
+     "Linear inequalities in one or two variables": {
+      "min": 0,
+      "max": 2
+     },
+     "Equivalent expressions": {
+      "min": 0,
+      "max": 2
+     },
+     "Nonlinear equations in one variable and systems of equations in two variables": {
+      "min": 0,
+      "max": 2
+     },
+     "Nonlinear functions": {
+      "min": 2,
+      "max": 4
+     },
+     "Ratios, rates, proportional relationships, and units": {
+      "min": 1,
+      "max": 1
+     },
+     "Percentages": {
+      "min": 0,
+      "max": 1
+     },
+     "One-variable data: Distributions and measures of center and spread": {
+      "min": 0,
+      "max": 2
+     },
+     "Two-variable data: Models and scatterplots": {
+      "min": 0,
+      "max": 1
+     },
+     "Probability and conditional probability": {
+      "min": 0,
+      "max": 1
+     },
+     "Inference from sample statistics and margin of error": {
+      "min": 0,
+      "max": 0
+     },
+     "Evaluating Statistical Claims: Observational Studies and Experiments": {
+      "min": 0,
+      "max": 0
+     },
+     "Area and volume": {
+      "min": 1,
+      "max": 1
+     },
+     "Lines, angles, and triangles": {
+      "min": 1,
+      "max": 2
+     },
+     "Right triangles and trigonometry": {
+      "min": 0,
+      "max": 2
+     },
+     "Circles": {
+      "min": 0,
+      "max": 1
+     }
+    }
+   },
+   "difficulty_range_by_module": {
+    "1": {
+     "Easy": {
+      "min": 3,
+      "max": 7
+     },
+     "Medium": {
+      "min": 7,
+      "max": 15
+     },
+     "Hard": {
+      "min": 4,
+      "max": 8
+     }
+    },
+    "2A": {
+     "Easy": {
+      "min": 0,
+      "max": 3
+     },
+     "Medium": {
+      "min": 4,
+      "max": 8
+     },
+     "Hard": {
+      "min": 11,
+      "max": 16
+     }
+    },
+    "2B": {
+     "Easy": {
+      "min": 10,
+      "max": 14
+     },
+     "Medium": {
+      "min": 4,
+      "max": 11
+     },
+     "Hard": {
+      "min": 1,
+      "max": 4
+     }
+    }
+   },
+   "domain_count_ranges": {
+    "overall": {
+     "Algebra": {
+      "min": 21,
+      "max": 26
+     },
+     "Advanced Math": {
+      "min": 18,
+      "max": 22
+     },
+     "Problem-Solving and Data Analysis": {
+      "min": 10,
+      "max": 14
+     },
+     "Geometry and Trigonometry": {
+      "min": 8,
+      "max": 13
+     }
+    },
+    "path1": {
+     "Algebra": {
+      "min": 15,
+      "max": 15
+     },
+     "Advanced Math": {
+      "min": 14,
+      "max": 15
+     },
+     "Problem-Solving and Data Analysis": {
+      "min": 7,
+      "max": 8
+     },
+     "Geometry and Trigonometry": {
+      "min": 6,
+      "max": 8
+     }
+    },
+    "path2": {
+     "Algebra": {
+      "min": 15,
+      "max": 17
+     },
+     "Advanced Math": {
+      "min": 13,
+      "max": 15
+     },
+     "Problem-Solving and Data Analysis": {
+      "min": 7,
+      "max": 8
+     },
+     "Geometry and Trigonometry": {
+      "min": 6,
+      "max": 8
+     }
+    }
+   },
+   "skill_count_ranges": {
+    "overall": {
+     "Linear equations in one variable": {
+      "min": 2,
+      "max": 7
+     },
+     "Linear functions": {
+      "min": 4,
+      "max": 9
+     },
+     "Linear equations in two variables": {
+      "min": 4,
+      "max": 8
+     },
+     "Systems of two linear equations in two variables": {
+      "min": 3,
+      "max": 8
+     },
+     "Linear inequalities in one or two variables": {
+      "min": 2,
+      "max": 4
+     },
+     "Equivalent expressions": {
+      "min": 2,
+      "max": 4
+     },
+     "Nonlinear equations in one variable and systems of equations in two variables": {
+      "min": 5,
+      "max": 8
+     },
+     "Nonlinear functions": {
+      "min": 10,
+      "max": 11
+     },
+     "Ratios, rates, proportional relationships, and units": {
+      "min": 2,
+      "max": 3
+     },
+     "Percentages": {
+      "min": 2,
+      "max": 3
+     },
+     "One-variable data: Distributions and measures of center and spread": {
+      "min": 1,
+      "max": 5
+     },
+     "Two-variable data: Models and scatterplots": {
+      "min": 1,
+      "max": 3
+     },
+     "Probability and conditional probability": {
+      "min": 1,
+      "max": 2
+     },
+     "Inference from sample statistics and margin of error": {
+      "min": 0,
+      "max": 1
+     },
+     "Evaluating Statistical Claims: Observational Studies and Experiments": {
+      "min": 0,
+      "max": 0
+     },
+     "Area and volume": {
+      "min": 2,
+      "max": 3
+     },
+     "Lines, angles, and triangles": {
+      "min": 3,
+      "max": 5
+     },
+     "Right triangles and trigonometry": {
+      "min": 1,
+      "max": 5
+     },
+     "Circles": {
+      "min": 1,
+      "max": 3
+     }
+    },
+    "path1": {
+     "Linear equations in one variable": {
+      "min": 1,
+      "max": 4
+     },
+     "Linear functions": {
+      "min": 3,
+      "max": 5
+     },
+     "Linear equations in two variables": {
+      "min": 2,
+      "max": 5
+     },
+     "Systems of two linear equations in two variables": {
+      "min": 2,
+      "max": 5
+     },
+     "Linear inequalities in one or two variables": {
+      "min": 1,
+      "max": 2
+     },
+     "Equivalent expressions": {
+      "min": 2,
+      "max": 3
+     },
+     "Nonlinear equations in one variable and systems of equations in two variables": {
+      "min": 4,
+      "max": 6
+     },
+     "Nonlinear functions": {
+      "min": 6,
+      "max": 8
+     },
+     "Ratios, rates, proportional relationships, and units": {
+      "min": 1,
+      "max": 2
+     },
+     "Percentages": {
+      "min": 1,
+      "max": 2
+     },
+     "One-variable data: Distributions and measures of center and spread": {
+      "min": 1,
+      "max": 3
+     },
+     "Two-variable data: Models and scatterplots": {
+      "min": 1,
+      "max": 2
+     },
+     "Probability and conditional probability": {
+      "min": 0,
+      "max": 1
+     },
+     "Inference from sample statistics and margin of error": {
+      "min": 0,
+      "max": 1
+     },
+     "Evaluating Statistical Claims: Observational Studies and Experiments": {
+      "min": 0,
+      "max": 0
+     },
+     "Area and volume": {
+      "min": 1,
+      "max": 2
+     },
+     "Lines, angles, and triangles": {
+      "min": 2,
+      "max": 3
+     },
+     "Right triangles and trigonometry": {
+      "min": 1,
+      "max": 3
+     },
+     "Circles": {
+      "min": 1,
+      "max": 3
+     }
+    },
+    "path2": {
+     "Linear equations in one variable": {
+      "min": 2,
+      "max": 5
+     },
+     "Linear functions": {
+      "min": 3,
+      "max": 6
+     },
+     "Linear equations in two variables": {
+      "min": 3,
+      "max": 5
+     },
+     "Systems of two linear equations in two variables": {
+      "min": 2,
+      "max": 5
+     },
+     "Linear inequalities in one or two variables": {
+      "min": 1,
+      "max": 3
+     },
+     "Equivalent expressions": {
+      "min": 2,
+      "max": 3
+     },
+     "Nonlinear equations in one variable and systems of equations in two variables": {
+      "min": 3,
+      "max": 6
+     },
+     "Nonlinear functions": {
+      "min": 6,
+      "max": 8
+     },
+     "Ratios, rates, proportional relationships, and units": {
+      "min": 1,
+      "max": 2
+     },
+     "Percentages": {
+      "min": 1,
+      "max": 2
+     },
+     "One-variable data: Distributions and measures of center and spread": {
+      "min": 1,
+      "max": 3
+     },
+     "Two-variable data: Models and scatterplots": {
+      "min": 1,
+      "max": 2
+     },
+     "Probability and conditional probability": {
+      "min": 1,
+      "max": 1
+     },
+     "Inference from sample statistics and margin of error": {
+      "min": 0,
+      "max": 1
+     },
+     "Evaluating Statistical Claims: Observational Studies and Experiments": {
+      "min": 0,
+      "max": 0
+     },
+     "Area and volume": {
+      "min": 1,
+      "max": 2
+     },
+     "Lines, angles, and triangles": {
+      "min": 2,
+      "max": 3
+     },
+     "Right triangles and trigonometry": {
+      "min": 1,
+      "max": 3
+     },
+     "Circles": {
+      "min": 1,
+      "max": 2
+     }
+    }
+   },
+   "difficulty_count_ranges": {
+    "overall": {
+     "Easy": {
+      "min": 15,
+      "max": 19
+     },
+     "Medium": {
+      "min": 23,
+      "max": 31
+     },
+     "Hard": {
+      "min": 17,
+      "max": 24
+     }
+    },
+    "path1": {
+     "Easy": {
+      "min": 4,
+      "max": 7
+     },
+     "Medium": {
+      "min": 14,
+      "max": 21
+     },
+     "Hard": {
+      "min": 16,
+      "max": 23
+     }
+    },
+    "path2": {
+     "Easy": {
+      "min": 13,
+      "max": 19
+     },
+     "Medium": {
+      "min": 16,
+      "max": 24
+     },
+     "Hard": {
+      "min": 6,
+      "max": 9
+     }
+    }
+   },
+   "multiple_choice_ranges": {
+    "1": {
+     "min": 15,
+     "max": 17
+    },
+    "2A": {
+     "min": 15,
+     "max": 17
+    },
+    "2B": {
+     "min": 16,
+     "max": 17
+    }
+   }
+  },
+  "average_difficulty": {
+   "tolerance": 0.1,
+   "modules": {
+    "1": 2.07,
+    "2A": 2.59,
+    "2B": 1.53
+   },
+   "paths": {
+    "path1": 2.33,
+    "path2": 1.8
+   }
+  }
+ },
+ "reading_writing": {
+  "module_length": 27,
+  "question_order": [
+   [
+    "Words in Context"
+   ],
+   [
+    "Text Structure and Purpose"
+   ],
+   [
+    "Cross-Text Connections"
+   ],
+   [
+    "Central Ideas and Details"
+   ],
+   [
+    "Command of Evidence"
+   ],
+   [
+    "Inferences"
+   ],
+   [
+    "Boundaries",
+    "Form, Structure, and Sense"
+   ],
+   [
+    "Transitions"
+   ],
+   [
+    "Rhetorical Synthesis"
+   ]
+  ],
+  "constraints": {
+   "domain_range_by_module": {
+    "1": {
+     "Craft and Structure": {
+      "min": 6,
+      "max": 8
+     },
+     "Information and Ideas": {
+      "min": 7,
+      "max": 7
+     },
+     "Standard English Conventions": {
+      "min": 5,
+      "max": 7
+     },
+     "Expression of Ideas": {
+      "min": 6,
+      "max": 7
+     }
+    },
+    "2A": {
+     "Craft and Structure": {
+      "min": 4,
+      "max": 9
+     },
+     "Information and Ideas": {
+      "min": 7,
+      "max": 8
+     },
+     "Standard English Conventions": {
+      "min": 4,
+      "max": 7
+     },
+     "Expression of Ideas": {
+      "min": 4,
+      "max": 7
+     }
+    },
+    "2B": {
+     "Craft and Structure": {
+      "min": 5,
+      "max": 9
+     },
+     "Information and Ideas": {
+      "min": 6,
+      "max": 8
+     },
+     "Standard English Conventions": {
+      "min": 6,
+      "max": 7
+     },
+     "Expression of Ideas": {
+      "min": 4,
+      "max": 7
+     }
+    }
+   },
+   "skill_range_by_module": {
+    "1": {
+     "Words in Context": {
+      "min": 4,
+      "max": 6
+     },
+     "Text Structure and Purpose": {
+      "min": 0,
+      "max": 4
+     },
+     "Cross-Text Connections": {
+      "min": 0,
+      "max": 1
+     },
+     "Central Ideas and Details": {
+      "min": 1,
+      "max": 3
+     },
+     "Command of Evidence": {
+      "min": 2,
+      "max": 4
+     },
+     "Inferences": {
+      "min": 1,
+      "max": 3
+     },
+     "Boundaries": {
+      "min": 2,
+      "max": 4
+     },
+     "Form, Structure, and Sense": {
+      "min": 1,
+      "max": 4
+     },
+     "Transitions": {
+      "min": 1,
+      "max": 4
+     },
+     "Rhetorical Synthesis": {
+      "min": 2,
+      "max": 6
+     }
+    },
+    "2A": {
+     "Words in Context": {
+      "min": 2,
+      "max": 4
+     },
+     "Text Structure and Purpose": {
+      "min": 1,
+      "max": 4
+     },
+     "Cross-Text Connections": {
+      "min": 0,
+      "max": 1
+     },
+     "Central Ideas and Details": {
+      "min": 0,
+      "max": 3
+     },
+     "Command of Evidence": {
+      "min": 4,
+      "max": 5
+     },
+     "Inferences": {
+      "min": 0,
+      "max": 3
+     },
+     "Boundaries": {
+      "min": 2,
+      "max": 6
+     },
+     "Form, Structure, and Sense": {
+      "min": 1,
+      "max": 4
+     },
+     "Transitions": {
+      "min": 2,
+      "max": 4
+     },
+     "Rhetorical Synthesis": {
+      "min": 1,
+      "max": 5
+     }
+    },
+    "2B": {
+     "Words in Context": {
+      "min": 4,
+      "max": 6
+     },
+     "Text Structure and Purpose": {
+      "min": 1,
+      "max": 3
+     },
+     "Cross-Text Connections": {
+      "min": 0,
+      "max": 1
+     },
+     "Central Ideas and Details": {
+      "min": 0,
+      "max": 3
+     },
+     "Command of Evidence": {
+      "min": 3,
+      "max": 5
+     },
+     "Inferences": {
+      "min": 0,
+      "max": 2
+     },
+     "Boundaries": {
+      "min": 1,
+      "max": 3
+     },
+     "Form, Structure, and Sense": {
+      "min": 4,
+      "max": 5
+     },
+     "Transitions": {
+      "min": 1,
+      "max": 5
+     },
+     "Rhetorical Synthesis": {
+      "min": 1,
+      "max": 5
+     }
+    }
+   },
+   "difficulty_range_by_module": {
+    "1": {
+     "Easy": {
+      "min": 2,
+      "max": 5
+     },
+     "Medium": {
+      "min": 16,
+      "max": 22
+     },
+     "Hard": {
+      "min": 2,
+      "max": 7
+     }
+    },
+    "2A": {
+     "Easy": {
+      "min": 0,
+      "max": 1
+     },
+     "Medium": {
+      "min": 4,
+      "max": 7
+     },
+     "Hard": {
+      "min": 14,
+      "max": 23
+     }
+    },
+    "2B": {
+     "Easy": {
+      "min": 6,
+      "max": 12
+     },
+     "Medium": {
+      "min": 12,
+      "max": 18
+     },
+     "Hard": {
+      "min": 0,
+      "max": 4
+     }
+    }
+   },
+   "domain_count_ranges": {
+    "overall": {
+     "Craft and Structure": {
+      "min": 16,
+      "max": 24
+     },
+     "Information and Ideas": {
+      "min": 20,
+      "max": 22
+     },
+     "Standard English Conventions": {
+      "min": 16,
+      "max": 21
+     },
+     "Expression of Ideas": {
+      "min": 15,
+      "max": 20
+     }
+    },
+    "path1": {
+     "Craft and Structure": {
+      "min": 11,
+      "max": 15
+     },
+     "Information and Ideas": {
+      "min": 14,
+      "max": 15
+     },
+     "Standard English Conventions": {
+      "min": 10,
+      "max": 14
+     },
+     "Expression of Ideas": {
+      "min": 11,
+      "max": 13
+     }
+    },
+    "path2": {
+     "Craft and Structure": {
+      "min": 12,
+      "max": 15
+     },
+     "Information and Ideas": {
+      "min": 13,
+      "max": 15
+     },
+     "Standard English Conventions": {
+      "min": 11,
+      "max": 14
+     },
+     "Expression of Ideas": {
+      "min": 11,
+      "max": 14
+     }
+    }
+   },
+   "skill_count_ranges": {
+    "overall": {
+     "Words in Context": {
+      "min": 10,
+      "max": 16
+     },
+     "Text Structure and Purpose": {
+      "min": 5,
+      "max": 8
+     },
+     "Cross-Text Connections": {
+      "min": 1,
+      "max": 2
+     },
+     "Central Ideas and Details": {
+      "min": 3,
+      "max": 7
+     },
+     "Command of Evidence": {
+      "min": 11,
+      "max": 12
+     },
+     "Inferences": {
+      "min": 3,
+      "max": 6
+     },
+     "Boundaries": {
+      "min": 6,
+      "max": 11
+     },
+     "Form, Structure, and Sense": {
+      "min": 8,
+      "max": 11
+     },
+     "Transitions": {
+      "min": 7,
+      "max": 11
+     },
+     "Rhetorical Synthesis": {
+      "min": 7,
+      "max": 12
+     }
+    },
+    "path1": {
+     "Words in Context": {
+      "min": 6,
+      "max": 10
+     },
+     "Text Structure and Purpose": {
+      "min": 4,
+      "max": 5
+     },
+     "Cross-Text Connections": {
+      "min": 0,
+      "max": 1
+     },
+     "Central Ideas and Details": {
+      "min": 3,
+      "max": 4
+     },
+     "Command of Evidence": {
+      "min": 7,
+      "max": 8
+     },
+     "Inferences": {
+      "min": 2,
+      "max": 4
+     },
+     "Boundaries": {
+      "min": 5,
+      "max": 8
+     },
+     "Form, Structure, and Sense": {
+      "min": 4,
+      "max": 6
+     },
+     "Transitions": {
+      "min": 4,
+      "max": 8
+     },
+     "Rhetorical Synthesis": {
+      "min": 4,
+      "max": 9
+     }
+    },
+    "path2": {
+     "Words in Context": {
+      "min": 8,
+      "max": 12
+     },
+     "Text Structure and Purpose": {
+      "min": 2,
+      "max": 6
+     },
+     "Cross-Text Connections": {
+      "min": 1,
+      "max": 1
+     },
+     "Central Ideas and Details": {
+      "min": 3,
+      "max": 5
+     },
+     "Command of Evidence": {
+      "min": 6,
+      "max": 8
+     },
+     "Inferences": {
+      "min": 2,
+      "max": 4
+     },
+     "Boundaries": {
+      "min": 3,
+      "max": 6
+     },
+     "Form, Structure, and Sense": {
+      "min": 5,
+      "max": 9
+     },
+     "Transitions": {
+      "min": 4,
+      "max": 8
+     },
+     "Rhetorical Synthesis": {
+      "min": 5,
+      "max": 8
+     }
+    }
+   },
+   "difficulty_count_ranges": {
+    "overall": {
+     "Easy": {
+      "min": 10,
+      "max": 15
+     },
+     "Medium": {
+      "min": 38,
+      "max": 42
+     },
+     "Hard": {
+      "min": 18,
+      "max": 31
+     }
+    },
+    "path1": {
+     "Easy": {
+      "min": 2,
+      "max": 6
+     },
+     "Medium": {
+      "min": 23,
+      "max": 29
+     },
+     "Hard": {
+      "min": 17,
+      "max": 27
+     }
+    },
+    "path2": {
+     "Easy": {
+      "min": 10,
+      "max": 15
+     },
+     "Medium": {
+      "min": 32,
+      "max": 36
+     },
+     "Hard": {
+      "min": 4,
+      "max": 9
+     }
+    }
+   },
+   "multiple_choice_ranges": {
+    "1": {
+     "min": 25,
+     "max": 27
+    },
+    "2A": {
+     "min": 21,
+     "max": 27
+    },
+    "2B": {
+     "min": 26,
+     "max": 27
+    }
+   }
+  },
+  "average_difficulty": {
+   "tolerance": 0.1,
+   "modules": {
+    "1": 2.04,
+    "2A": 2.71,
+    "2B": 1.73
+   },
+   "paths": {
+    "path1": 2.37,
+    "path2": 1.89
+   }
+  }
+ }
+}

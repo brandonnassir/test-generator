@@ -1,4 +1,5 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
+import { averageDifficulty, getUniqueValues } from '../../../utils/dataLoader';
 import './Heatmap.css';
 
 // Color interpolation for heatmap based on count
@@ -36,78 +37,27 @@ const getCountColor = (value, max) => {
   }
 };
 
-function QuestionDomainHeatmap({ data }) {
-  const heatmapData = useMemo(() => {
-    // Get unique question numbers and domains
-    const questionNumbers = [...Array(27)].map((_, i) => i + 1);
-    const domains = [...new Set(data.map(row => row['Domain']))].filter(d => d).sort();
-    
-    // Calculate count for each question-domain combination
-    const matrix = {};
-    const domainTotals = {};
-    let maxCount = 0;
-    
-    questionNumbers.forEach(qn => {
-      matrix[qn] = {};
-      domains.forEach(domain => {
-        const count = data.filter(row => 
-          row['Question Number'] === qn && row['Domain'] === domain
-        ).length;
-        
-        matrix[qn][domain] = count;
-        maxCount = Math.max(maxCount, count);
-        
-        // Accumulate for domain totals
-        if (!domainTotals[domain]) {
-          domainTotals[domain] = { sum: 0, count: 0 };
-        }
-        if (count > 0) {
-          const domainData = data.filter(row => 
-            row['Question Number'] === qn && row['Domain'] === domain
-          );
-          const avgDiff = domainData.reduce((sum, row) => sum + row['Difficulty'], 0) / domainData.length;
-          domainTotals[domain].sum += avgDiff * count;
-          domainTotals[domain].count += count;
-        }
-      });
-    });
-    
-    // Calculate domain average difficulties
-    const domainAvgs = {};
-    domains.forEach(domain => {
-      const domainData = data.filter(row => row['Domain'] === domain);
-      domainAvgs[domain] = domainData.length > 0
-        ? domainData.reduce((sum, row) => sum + row['Difficulty'], 0) / domainData.length
-        : 0;
-    });
-    
-    // Calculate overall test average
-    const overallAvg = data.length > 0
-      ? data.reduce((sum, row) => sum + row['Difficulty'], 0) / data.length
-      : 0;
-    
+function QuestionDomainHeatmap({ data, questionsPerModule }) {
+  const { matrix, domainAvgs, overallAvg, questionNumbers, domains, maxCount } = useMemo(() => {
+    const questionNumbers = Array.from({ length: questionsPerModule }, (_, i) => i + 1);
+    const domains = getUniqueValues(data, 'Domain');
+    const byDomain = (measure) => Object.fromEntries(domains.map(domain => [domain, measure(domain)]));
+
+    // How many questions of each domain appear at each position
+    const matrix = Object.fromEntries(questionNumbers.map(qn => [
+      qn,
+      byDomain(domain => data.filter(row => row['Question Number'] === qn && row['Domain'] === domain).length),
+    ]));
+
     return {
-      matrix,
-      domainAvgs,
-      overallAvg,
       questionNumbers,
       domains,
-      maxCount
+      matrix,
+      maxCount: Math.max(...questionNumbers.flatMap(qn => Object.values(matrix[qn]))),
+      domainAvgs: byDomain(domain => averageDifficulty(data.filter(row => row['Domain'] === domain))),
+      overallAvg: averageDifficulty(data),
     };
-  }, [data]);
-
-  if (data.length === 0) {
-    return (
-      <div className="chart-container full-width">
-        <h3>Domain Distribution by Question Number</h3>
-        <div className="no-data">
-          <p>No data available. Please select at least one test to view this heatmap.</p>
-        </div>
-      </div>
-    );
-  }
-
-  const { matrix, domainAvgs, overallAvg, questionNumbers, domains, maxCount } = heatmapData;
+  }, [data, questionsPerModule]);
 
   return (
     <div className="chart-container full-width">

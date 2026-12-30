@@ -1,4 +1,3 @@
-import React from 'react';
 import QuestionModuleHeatmap from './charts/QuestionModuleHeatmap';
 import QuestionDomainHeatmap from './charts/QuestionDomainHeatmap';
 import DifficultyByTestChart from './charts/DifficultyByTestChart';
@@ -8,7 +7,9 @@ import TestPathComparisonChart from './charts/TestPathComparisonChart';
 import DifficultyDistributionChart from './charts/DifficultyDistributionChart';
 import './VisualizationGrid.css';
 
-function VisualizationGrid({ data, subject, allData }) {
+function VisualizationGrid({ data, allData }) {
+  const questionsPerModule = Math.max(...allData.map(row => row['Question Number']));
+
   if (data.length === 0) {
     return (
       <div className="visualization-grid">
@@ -30,11 +31,11 @@ function VisualizationGrid({ data, subject, allData }) {
         </p>
         
         <div className="chart-row">
-          <QuestionModuleHeatmap data={data} />
+          <QuestionModuleHeatmap data={data} questionsPerModule={questionsPerModule} />
         </div>
         
         <div className="chart-row">
-          <QuestionDomainHeatmap data={data} />
+          <QuestionDomainHeatmap data={data} questionsPerModule={questionsPerModule} />
         </div>
       </div>
 
@@ -45,7 +46,7 @@ function VisualizationGrid({ data, subject, allData }) {
           Comparison of Module 1+2 (Easy) vs Module 1+2 (Hard) paths (updates only when subject changes)
         </p>
         <div className="chart-row">
-          <TestPathComparisonChart data={allData} subject={subject} />
+          <TestPathComparisonChart data={allData} />
         </div>
       </div>
 

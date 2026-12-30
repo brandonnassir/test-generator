@@ -1,7 +1,27 @@
+/* On screen the printable test is hidden. When printing, it replaces the page. */
 .printable-test {
+  display: none;
   background: white;
-  padding: 2rem;
   font-family: 'Times New Roman', Times, serif;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in;
+  }
+
+  body {
+    background: white;
+  }
+
+  #root {
+    display: none;
+  }
+
+  .printable-test {
+    display: block;
+  }
 }
 
 .print-cover {
@@ -56,21 +76,9 @@
   color: #6b7280;
 }
 
-.problems-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
 .problem-wrapper {
   page-break-inside: avoid;
   page-break-after: always;
-  margin-bottom: 0;
-  padding-bottom: 0;
-  border-bottom: none;
-  min-height: 0;
-  max-height: 100vh;
-  overflow: hidden;
 }
 
 .problem-wrapper:last-child {
@@ -87,56 +95,12 @@
   page-break-before: always;
 }
 
-/* Print-specific styles */
-@media print {
-  @page {
-    size: letter;
-    margin: 0.5in;
-  }
-
-  .printable-test {
-    padding: 0;
-  }
-
-  .print-cover {
-    page-break-after: always;
-  }
-
-  .printable-module {
-    page-break-before: always;
-  }
-
-  /* One problem per page */
-  .problem-wrapper {
-    page-break-inside: avoid;
-    page-break-after: always;
-    height: auto;
-    max-height: 9in; /* Letter height minus margins */
-    overflow: hidden;
-  }
-
-  .problem-wrapper:last-child {
-    page-break-after: auto;
-  }
-
-  /* Hide navigation and interactive elements during print */
-  button {
-    display: none !important;
-  }
-
-  input {
-    border: 1px solid #000 !important;
-  }
-}
-
 /* Adjust problem styles for printing */
 .printable-test .math-problem,
 .printable-test .english-problem {
   box-shadow: none;
   border: 1px solid #ddd;
   border-radius: 4px;
-  max-height: 100%;
-  overflow: hidden;
 }
 
 .printable-test .problem-header {
@@ -168,7 +132,8 @@
   line-height: 1.5;
 }
 
-.printable-test .problem-text {
+.printable-test .problem-text,
+.printable-test .question-text {
   font-size: 0.9rem;
   margin-bottom: 0.75rem;
 }
@@ -179,7 +144,6 @@
 }
 
 .printable-test .option {
-  margin: 0.25rem 0;
   padding: 0.5rem 0.75rem;
   border: 1px solid #d1d5db;
   border-radius: 4px;
@@ -193,6 +157,7 @@
 
 .printable-test .option-text {
   font-size: 0.85rem;
+  line-height: 1.45;
 }
 
 .printable-test .passage-container {
@@ -202,13 +167,23 @@
   margin-bottom: 0.75rem;
   border: 1px solid #e5e7eb;
   border-left-width: 3px;
-  max-height: 5in;
-  overflow: hidden;
 }
 
 .printable-test .passage-text {
   font-size: 0.85rem;
   line-height: 1.4;
+}
+
+.printable-test .passage-text p,
+.printable-test .passage-text ul,
+.printable-test .passage-text table {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.printable-test .passage-text th,
+.printable-test .passage-text td {
+  padding: 0.25rem 0.5rem;
 }
 
 .printable-test .passage-label {
@@ -220,6 +195,7 @@
 .printable-test .math-display {
   margin: 0.5rem 0;
   padding: 0.5rem;
+  font-size: 0.85rem;
 }
 
 /* Student answer section for print */
@@ -227,28 +203,3 @@
   margin-top: 0.5rem;
   padding: 0.75rem;
 }
-
-/* Graphics coming soon message for print */
-.printable-test .graphics-coming-soon {
-  margin: 0.5rem 0;
-  padding: 0.5rem 0.75rem;
-  background: #fef3c7;
-  border: 1px dashed #d97706;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-}
-
-.printable-test .graphics-icon {
-  font-size: 1rem;
-}
-
-.printable-test .graphics-text {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #92400e;
-  font-style: italic;
-}
-

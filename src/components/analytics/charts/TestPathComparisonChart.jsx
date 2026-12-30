@@ -1,10 +1,11 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, LineChart, Line, ReferenceLine } from 'recharts';
+import { getUniqueValues } from '../../../utils/dataLoader';
 
-function TestPathComparisonChart({ data, subject }) {
+function TestPathComparisonChart({ data }) {
   // Use all data for the selected subject (static - doesn't change with other filters)
   const pathData = useMemo(() => {
-    const tests = [...new Set(data.map(row => row['Test #']))].sort();
+    const tests = getUniqueValues(data, 'Test #');
     
     return tests.map(test => {
       const testData = data.filter(row => row['Test #'] === test);
@@ -86,7 +87,7 @@ function TestPathComparisonChart({ data, subject }) {
 
       <h3>Difficulty Trend Across Tests</h3>
       <ResponsiveContainer width="100%" height={420}>
-        <LineChart data={pathData} margin={{ top: 15, right: 20, left: 15, bottom: 5 }}>
+        <LineChart data={pathData} margin={{ top: 15, right: 100, left: 15, bottom: 5 }}>
           <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
           <XAxis dataKey="test" />
           <YAxis 

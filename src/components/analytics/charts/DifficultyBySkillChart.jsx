@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 const COLORS = {
@@ -70,6 +70,7 @@ function DifficultyBySkillChart({ data }) {
             height={100}
             interval={0}
             tick={{ fontSize: 9 }}
+            tickFormatter={skill => (skill.length > 36 ? `${skill.slice(0, 34)}…` : skill)}
           />
           <YAxis 
             label={{ value: 'Number of Questions', angle: -90, position: 'insideLeft', style: { fontSize: 11 } }}
@@ -95,7 +96,7 @@ function DifficultyBySkillChart({ data }) {
               return null;
             }}
           />
-          <Legend />
+          <Legend verticalAlign="top" height={36} />
           <Bar dataKey="easy" stackId="a" fill={COLORS[1]} name="Easy (1)" />
           <Bar dataKey="medium" stackId="a" fill={COLORS[2]} name="Medium (2)" />
           <Bar dataKey="hard" stackId="a" fill={COLORS[3]} name="Hard (3)" />
